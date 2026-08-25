@@ -1,0 +1,96 @@
+#title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 48px;
+  border: 1px solid #242323;
+  margin-bottom: 10px;
+  margin-left: 20px;
+  margin-right: 20px;
+  margin-top: 5px;
+}
+
+#title-bar img {
+  height: 32px;
+}
+
+#nav-bar {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+#nav-bar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+#nav-bar a.active {
+    color: #4f46e5;
+}
+
+#title-bar button {
+  margin-left: 16px;
+  padding: 8px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+#login {
+  background: none;
+}
+
+#get-started {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#buttons {
+  display: flex;
+}
+
+
+#menu {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #4f46e5;
+}
+
+@media (max-width: 480px) {
+  #title-bar {
+    flex-wrap: wrap;
+    padding: 16px 20px;
+  }
+
+  #menu {
+    display: block;
+  }
+
+  #nav-bar {
+    display: none; /* The regular navbar is also hidden here, and it's elements will be shown in column flex */
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    margin-top: 16px;
+    /* These 2 are to center them under the button when they're shown */
+    text-align: right;
+    padding-right: 15px;
+  }
+  #nav-bar.open { /* is shown when open class is active (which here in 480px is) */
+    display: flex;
+  }
+
+  #buttons {
+    display: none; /* These will be hidden if menu is true, which in 480px max-width it is */
+  }
+}

@@ -1,0 +1,77 @@
+#footer-bar {
+  background: #242323;
+  color: #a3a3a3;
+  padding: 56px 64px 32px;
+  margin-top: 10px;
+}
+
+#upper-level {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 180px;
+}
+
+.card img {
+  height: 24px;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+#footer-bar h3 {
+  font-weight: 400;
+  font-size: 14px;
+  margin: 6px 0;
+  color: #a3a3a3;
+}
+
+#nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#nav li {
+  margin-bottom: 10px;
+}
+
+#nav a {
+  color: #a3a3a3;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+#nav a:hover {
+  color: #fff;
+}
+
+.card a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.card a img {
+  height: 32px;
+  width: 32px;
+  margin-bottom: 0;
+}
+
+#footer-bar hr {
+  margin: 40px 0 20px;
+}
