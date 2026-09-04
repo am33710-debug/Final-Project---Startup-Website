@@ -1,9 +1,11 @@
 import React,{useState} from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 
 import logo from '../../../assets/mentor-logo.png';
 
 import './Navbar.css';
+
+import Login from '../../../pages/Login/Login';
 
 export default function Navbar() {
     const [menu, setMenu] = useState(false);
@@ -30,7 +32,7 @@ export default function Navbar() {
             </ul>
 
             <div id='buttons'>
-                <button type='button' id='login'>Login</button>
+                <Link to='/login' id='login'>Login</Link>
                 <button type='button' id='get-started'>→ Get Started</button>
             </div>
         </nav>

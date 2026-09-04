@@ -1,0 +1,183 @@
+/* Login.css */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+#login-page {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* LEFT SIDE */
+#left-side {
+    flex: 1;
+    max-width: 35%;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c74f5 100%);
+    border-radius: 0 40px 40px 0;
+    padding: 50px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    color: #fff;
+}
+
+#left-text {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    padding: 50px;
+}
+
+#left-side h1 {
+    font-size: 50px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+#left-side h3 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 14px;
+    max-width: 240px;
+}
+
+.rocket-img {
+    position: absolute;
+    bottom: 20px;
+    right: -250px;
+}
+
+.left-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.left-footer img {
+    height: 20px;
+}
+
+#web {
+    font-size: 12px;
+    opacity: 0.85;
+    margin: 0;
+    margin-top: 5px;
+    margin-left: 65px;
+}
+
+/* RIGHT SIDE */
+#right-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 90px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.right-icon {
+    width: 38px;
+    margin-bottom: 22px;
+}
+
+#right-side h2 {
+    color: #2D2D3A;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.right-subtitle {
+    color: #9A9AA8;
+    font-size: 13px;
+    margin: 0 0 28px;
+}
+
+form {
+    width: 100%;
+}
+
+fieldset {
+    border: 1.5px solid #E0DFF7;
+    border-radius: 8px;
+    padding: 0 14px 10px;
+    margin: 0 0 18px;
+    width: 100%;
+}
+
+legend {
+    font-size: 12px;
+    color: #4f46e5;
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+fieldset input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    padding: 5px 0;
+    background: transparent;
+}
+
+.forgot-password {
+    text-align: left;
+    font-size: 12px;
+    color: #4f46e5;
+    cursor: pointer;
+    margin: -8px 0 20px;
+}
+
+.login-error {
+    color: #e5484f;
+    font-size: 12px;
+    margin: -8px 0 14px;
+}
+
+.login-button {
+    width: 100%;
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.login-button:hover {
+    background: #4338ca;
+}
+
+.register-text {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #6D6D7B;
+    text-align: center;
+    width: 100%;
+}
+
+.register-link {
+    color: #4f46e5;
+    font-weight: 600;
+    cursor: pointer;
+}

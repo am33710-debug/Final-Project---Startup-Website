@@ -8,18 +8,27 @@ import Home from './pages/Home/Home';
 import About from './pages/About/About';
 import Contact from './pages/Contact/Contact';
 
+import Login from './pages/Login/Login';
+import Register from './pages/Register/Register';
+import Dashboard from './pages/Dashboard/Dashboard';
+
 
 const root = ReactDOM.createRoot(document.getElementById('root')).render(
   <Router>
     <Routes>
+      {/* Routes WITH navbar/footer */}
       <Route path='/' element={<App/>}>
         <Route index element={<Home/>}/>
         <Route path='home' element={<Home/>}/>
         <Route path='about' element={<About/>}/>
         <Route path='contact' element={<Contact/>}/>
-
+        <Route path='dashboard' element={<Dashboard/>}/>
         <Route path='*' element={<h1>404 Not Found</h1>}/>
       </Route>
+
+      {/* Routes WITHOUT navbar/footer — standalone */}
+      <Route path='login' element={<Login/>}/>
+      <Route path='register' element={<Register/>}/>
     </Routes>
   </Router>
 );
