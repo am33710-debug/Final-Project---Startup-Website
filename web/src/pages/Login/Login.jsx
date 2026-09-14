@@ -1,6 +1,6 @@
 import {useState} from "react";
 import axios from 'axios';
-import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import './Login.css';
 
@@ -16,6 +16,8 @@ export default function Login() {
     const [error, setError] = useState();
     const navigate = useNavigate();
 
+    const [resetMessage, setResetMessage] = useState('');
+
     const handleLogin = async (e) => {
         e.preventDefault();
         setError('');
@@ -26,6 +28,19 @@ export default function Login() {
             navigate('/dashboard');
         } catch (err) {
             setError(err.message || "Login Failed. Try again");
+        }
+    }
+
+    const handleForgotPassword = async (e) => {
+        e.preventDefault();
+        setError('');
+        setResetMessage('');
+        try {
+            const res = await axios.post(`${API_URL}/auth/forgot-password`, { email });
+            setResetMessage("Reset email sent!");
+            setTimeout(() => setResetMessage(''), 5000);
+        } catch (err) {
+            setError("Something went wrong when sending mail. Try again");
         }
     }
 
@@ -71,9 +86,13 @@ export default function Login() {
                             onChange={(e) => setPassword(e.target.value)}
                         />
                     </fieldset>
-                    <p className="forgot-password">Forgot password?</p>
+                    <p className="forgot-password" onClick={handleForgotPassword}>
+                        Forgot Password
+                    </p>
 
                     { error && <p className="login-error">{error}</p>}
+
+                    { resetMessage && <p className="login-success">{resetMessage}</p>}
 
                     <button type='submit' className="login-button">Log in</button>
                 </form>

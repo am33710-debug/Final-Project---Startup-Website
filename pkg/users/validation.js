@@ -1,10 +1,7 @@
-const { Validator } = require("node-input-validator");
-
-
 const userRegister = {
-    username: "required|string",
     email: "required|email",
-    password: "required|string"
+    password: "required|string",
+    role: "required|string",
 } 
 
 const userLogin = { 
@@ -13,6 +10,16 @@ const userLogin = {
 }
 
 
+const startupRegister = {
+    startupName: "required|string",
+    legalRepresentative: "required|string",
+    businessAddress: "required|string"
+};
+
+const mentorRegister = {
+    mentorName: "required|string"
+}
+
 module.exports = {
-    userRegister, userLogin
+    userRegister, userLogin, startupRegister, mentorRegister
 }

@@ -1,7 +1,5 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter as Router,Routes,Route } from 'react-router-dom';
-import { Navigate } from 'react-router-dom';
 
 import App from './App'; // layout: navbar + outlet + footer
 import Home from './pages/Home/Home';
@@ -10,6 +8,8 @@ import Contact from './pages/Contact/Contact';
 
 import Login from './pages/Login/Login';
 import Register from './pages/Register/Register';
+import MentorAccSetup from './pages/MentorAccSetup/MentorAccSetup';
+import StartupAccSetup from './pages/StartupAccSetup/StartupAccSetup';
 import Dashboard from './pages/Dashboard/Dashboard';
 
 
@@ -22,13 +22,15 @@ const root = ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path='home' element={<Home/>}/>
         <Route path='about' element={<About/>}/>
         <Route path='contact' element={<Contact/>}/>
-        <Route path='dashboard' element={<Dashboard/>}/>
         <Route path='*' element={<h1>404 Not Found</h1>}/>
       </Route>
 
-      {/* Routes WITHOUT navbar/footer — standalone */}
+      {/* Routes WITHOUT navbar/footer */}
       <Route path='login' element={<Login/>}/>
       <Route path='register' element={<Register/>}/>
+      <Route path='register/mentor-details' element={<MentorAccSetup/>}/>
+      <Route path='register/startup-details' element={<StartupAccSetup/>}/>
+      <Route path='dashboard' element={<Dashboard/>}/>
     </Routes>
   </Router>
 );

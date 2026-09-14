@@ -1,0 +1,90 @@
+#sidebar {
+    width: 220px;
+    height: 100vh;
+    background-color: #ffffff;
+    border-right: 1px solid #eeeeee;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    box-sizing: border-box;
+}
+
+#mentor-token {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 24px;
+    margin-bottom: 40px;
+}
+
+#mentor-token img {
+    width: 28px;
+    height: 28px;
+}
+
+#mentor-token h1 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 0;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    border-right: 4px solid transparent;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-item img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #6b6b7b;
+    transition: color 0.2s ease;
+}
+
+.sidebar-item:hover {
+    background-color: #f2f0ff;
+    border-right-color: #6c5ce7;
+}
+
+.sidebar-item:hover img {
+    opacity: 1;
+}
+
+.sidebar-item:hover p {
+    color: #6c5ce7;
+    font-weight: 500;
+}
+
+.logout-item {
+    margin-top: auto;
+}
+
+.logout-item p {
+    color: #e74c3c;
+}
+
+.logout-item img {
+    opacity: 1;
+}
+
+.logout-item:hover {
+    background-color: #fdecea;
+    border-right-color: #e74c3c;
+}
+
+.logout-item:hover p {
+    color: #e74c3c;
+}

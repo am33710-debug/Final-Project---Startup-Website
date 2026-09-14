@@ -1,0 +1,104 @@
+#account-type { /* Toggle bar */
+    display: flex;
+    background-color: #F3F1FD;
+    border-radius: 10px;
+    padding: 5px;
+    margin: 16px 0 24px;
+    width: 300px;
+}
+
+.account-option {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.account-option h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #8B8B9E;
+}
+
+.startup-active,
+.mentor-active {
+    background-color: #6C5CE7;
+}
+
+.startup-active h4,
+.mentor-active h4 {
+    color: #fff;
+}
+
+/* Password strength label */
+#password-strength {
+    font-size: 12px;
+    color: #8B8B9E;
+    margin: 6px 0 8px;
+}
+
+#password-strength.weak {
+    color: #E74C3C;
+}
+
+#password-strength.medium {
+    color: #F0A500;
+}
+
+#password-strength.strong {
+    color: #4CAF50;
+}
+
+/* Password checklist */
+#password-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.checklist-item {
+    font-size: 12px;
+    color: #B3B3C6;
+    margin-bottom: 4px;
+}
+
+.checklist-item.valid {
+    color: #4CAF50;
+}
+
+#err-message {
+    color: #E74C3C;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+/* Continue button */
+.right-side-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #6C5CE7;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+/* "Already have an account?" line */
+.already-have-account {
+    text-align: center;
+    font-size: 14px;
+    color: #8B8B9E;
+    margin-top: 16px;
+    margin-left: 30px;
+}
+
+.already-have-account a {
+    color: #6C5CE7;
+    font-weight: 600;
+    text-decoration: none;
+}

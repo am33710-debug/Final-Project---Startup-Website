@@ -1,9 +1,11 @@
+import Sidebar from '../../components/Sidebar/Sidebar';
+
 import './Dashboard.css';
 
 export default function Dashboard() {
     return(
         <div>
-            <h1>Dashboard</h1>
+            <Sidebar/>
         </div>
     )
 }

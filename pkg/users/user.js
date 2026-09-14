@@ -1,3 +1,4 @@
+// Users = Mentors 
 const mongoose = require("mongoose");
 
 
@@ -7,8 +8,17 @@ const userSchema = mongoose.Schema({
     password: String,
     role: {
         type: String,
-        enum: ["user", "admin"],
-        default: "user"
+        enum: ["mentor", "startup"],
+        default: "startup"
+    },
+    avatar: {
+        type: String,
+        default: null
+    },
+    startup: {
+        type: [mongoose.Schema.Types.ObjectId],
+        ref: "Startup",
+        default: [] // multiple startups to a single mentor
     }
 });
 
@@ -21,16 +31,8 @@ const createUser = async (data) => {
     return await newUser.save();
 }
 
-const readUser = async () => {
-    return await User.find();
-}
-
 const updateUser = async (_id, data) => {
     return await User.updateOne({ _id }, data);
-}
-
-const removeUser = async (_id) => {
-    return await User.deleteOne({ _id });
 }
 
 const findByEmail = async (email) => {
@@ -39,5 +41,5 @@ const findByEmail = async (email) => {
 
 
 module.exports = {
-    createUser, readUser, updateUser, removeUser, findByEmail
+    createUser, updateUser, findByEmail
 };
