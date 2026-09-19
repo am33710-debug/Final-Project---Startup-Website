@@ -12,6 +12,18 @@ const { getSection } = require("./pkg/config/index");
 
 const { Register, Login, forgotPassword } = require("./handlers/AuthHandler");
 
+const { CreateJob, GetJobs, GetJob, UpdateJob, DeleteJob } = require("./handlers/JobHandler");
+
+const {
+    CreateApplication, GetApplications, GetApplication, UpdateApplication, DeleteApplication,
+    AcceptApplication, RejectApplication, CreateOffer
+} = require("./handlers/AppHandler");
+
+const {
+    GetMentors, GetMentor, UpdateMentor, DeleteMentor,
+    GetStartups, GetStartup, UpdateStartup, DeleteStartup
+} = require("./handlers/AccountHandler");
+
 // App Setup
 const app = express();
 app.use(express.json());
@@ -33,6 +45,38 @@ app.post(
 );
 app.post("/auth/login", Login);
 app.post("/auth/forgot-password", forgotPassword);
+
+// Jobs Handling
+app.post("/jobs", CreateJob);
+app.get("/jobs", GetJobs);
+app.get("/jobs/:id", GetJob);
+app.patch("/jobs/:id", UpdateJob);
+app.delete("/jobs/:id", DeleteJob);
+
+// Applications Handling
+app.post("/applications", CreateApplication);
+app.get("/applications", GetApplications);
+app.get("/applications/:id", GetApplication);
+app.patch("/applications/:id", UpdateApplication);
+app.delete("/applications/:id", DeleteApplication);
+
+app.patch("/applications/:id/accept", AcceptApplication);
+app.patch("/applications/:id/reject", RejectApplication);
+
+app.post("/applications/:id/offer", CreateOffer);
+
+// Accounts Handling
+// Mentors (create is in /auth/register)
+app.get("/mentors", GetMentors);
+app.get("/mentors/:id", GetMentor);
+app.patch("/mentors/:id", UpdateMentor);
+app.delete("/mentors/:id", DeleteMentor);
+
+// Startups (create is in /auth/register)
+app.get("/startups", GetStartups);
+app.get("/startups/:id", GetStartup);
+app.patch("/startups/:id", UpdateStartup);
+app.delete("/startups/:id", DeleteStartup);
 
 
 // Open Server

@@ -15,7 +15,11 @@ const startupSchema = mongoose.Schema({
         type: String,
         default: null
     },
-    invitedMembers: [String]
+    invitedMembers: [String],
+    jobsPosted: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Job"
+    }]
 });
 
 const Startup = mongoose.model("Startup", startupSchema, "startups");
@@ -27,7 +31,31 @@ const createStartup = async (data) => {
     return await newStartup.save();
 };
 
+const getAllStartups = async () => {
+    return await Startup.find();
+}
+
+const findStartupById = async (_id) => {
+    return await Startup.findById(_id);
+}
+
+const updateStartup = async (_id, data) => {
+    return await Startup.findByIdAndUpdate(_id, data, { new: true, runValidators: true });
+};
+
+const deleteStartup = async (_id) => {
+    return await Startup.findByIdAndDelete(_id);
+};
+
+const addJobToStartup = async (_id, jobId) => {
+    return await Startup.updateOne({ _id }, { $addToSet: { jobsPosted: jobId } });
+}
+
+const removeJobFromStartup = async (_id, jobId) => {
+    return await Startup.updateOne({ _id }, { $pull: { jobsPosted: jobId } });
+}
 
 module.exports = {
-    createStartup,
+    createStartup, getAllStartups, findStartupById, updateStartup, deleteStartup,
+    addJobToStartup, removeJobFromStartup
 }

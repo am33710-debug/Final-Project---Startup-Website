@@ -15,6 +15,13 @@ const userSchema = mongoose.Schema({
         type: String,
         default: null
     },
+    phone: String,
+    skills: [String],
+    desc: String,
+    acceptedJobs: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Job"
+    }],
     startup: {
         type: [mongoose.Schema.Types.ObjectId],
         ref: "Startup",
@@ -31,6 +38,10 @@ const createUser = async (data) => {
     return await newUser.save();
 }
 
+const getAllMentors = async () => {
+    return await User.find({ role: "mentor" }).select("-password");
+}
+
 const updateUser = async (_id, data) => {
     return await User.updateOne({ _id }, data);
 }
@@ -39,7 +50,20 @@ const findByEmail = async (email) => {
     return await User.findOne({ email });
 }
 
+const findUserById = async (_id) => {
+    return await User.findById(_id);
+}
+
+const deleteUser = async (_id) => {
+    return await User.deleteOne(_id);
+}
+
+const addJobToMentor = async (_id, jobId) => {
+    return await User.updateOne({ _id }, { $addToSet: { acceptedJobs: jobId } });
+}
+
 
 module.exports = {
-    createUser, updateUser, findByEmail
+    createUser, getAllMentors, updateUser, findByEmail, findUserById, deleteUser,
+    addJobToMentor
 };

@@ -16,6 +16,8 @@ const Register = async (req, res) => {
         await validateAccount(req.body, userRegister);
 
         const {email, password, role } = req.body;
+        if (role === "mentor") await validateAccount(req.body, mentorRegister);
+        if (role === "startup") await validateAccount(req.body, startupRegister);
 
         const accountExists = await findByEmail(email);
         if (accountExists)
@@ -30,9 +32,7 @@ const Register = async (req, res) => {
 
         // check if user role is mentor and do accordingly
         if (role === "mentor") {
-            await validateAccount(req.body, mentorRegister);
-
-            const { mentorName } = req.body;
+            const { mentorName, phone, desc, skills } = req.body;
 
             let avatarRoute = null;
             if (req.files && req.files.avatar) { // check if exists
@@ -58,19 +58,20 @@ const Register = async (req, res) => {
                 //     email: "andre@example.com",
                 //     avatar: "/uploads/avatars/1757785000123-avatar.jpg"
                 // }  
+            } // if (avatar exists) end 
 
-                // update the user with the avatar data
-                await updateUser(newUser._id, {
-                    username: mentorName,
-                    avatar: avatarRoute
-                });
-            }
-        }
+            // update the user with the avatar data
+            await updateUser(newUser._id, {
+                username: mentorName,
+                avatar: avatarRoute,
+                phone,
+                desc,
+                skills
+            });
+        } // if (role === mentor) end
 
         // check if user role is startup and do accordingly
         if (role === "startup") {
-            await validateAccount(req.body, startupRegister);
-
             const { startupName, legalRepresentative, businessAddress, invitedMembers } = req.body;
 
             let logoRoute = null;
