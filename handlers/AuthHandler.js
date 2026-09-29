@@ -43,7 +43,7 @@ const Register = async (req, res) => {
                     return res.status(400).json({ message: "Avatar must be an image file." });
                 }
 
-                // store file named as: name-date when created
+                // store file named as: dateWhenCreated-name
                 const fileName = `${Date.now()}-${avatarFile.name}`;
                 // where it will be stored (locally, for now)
                 const uploadPath = `uploads/avatars/${fileName}`;
@@ -142,6 +142,7 @@ const Login = async (req, res) => {
 
         // If this is reached, successful login, so we assign JWT to user
         const payload = {
+            _id: account._id,
             username: account.username,
             email: account.email,
             role: account.role

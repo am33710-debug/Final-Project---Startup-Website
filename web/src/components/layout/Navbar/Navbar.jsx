@@ -33,7 +33,7 @@ export default function Navbar() {
 
             <div id='buttons'>
                 <Link to='/login' id='login'>Login</Link>
-                <button type='button' id='get-started'>→ Get Started</button>
+                <button type='button' id='get-started'>→ Get Started</button> {/* Make this a <Link to='/register'> and adjust CSS for it */}
             </div>
         </nav>
     )

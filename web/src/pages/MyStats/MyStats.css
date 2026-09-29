@@ -1,0 +1,18 @@
+#my-stats h2 {
+    font-size: 18px;
+    color: #4a4a68;
+    margin: 0 0 16px;
+}
+
+#my-stats-middle {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+#my-stats-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px; /* prevents chart overflow */
+    gap: 24px;
+    align-items: start;
+}

@@ -11,6 +11,9 @@ import Register from './pages/Register/Register';
 import MentorAccSetup from './pages/MentorAccSetup/MentorAccSetup';
 import StartupAccSetup from './pages/StartupAccSetup/StartupAccSetup';
 import Dashboard from './pages/Dashboard/Dashboard';
+import DashboardHome from './pages/DashboardHome/DashboardHome';
+import MyStats from './pages/MyStats/MyStats';
+import JobFeed from './pages/JobFeed/JobFeed';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root')).render(
@@ -30,7 +33,11 @@ const root = ReactDOM.createRoot(document.getElementById('root')).render(
       <Route path='register' element={<Register/>}/>
       <Route path='register/mentor-details' element={<MentorAccSetup/>}/>
       <Route path='register/startup-details' element={<StartupAccSetup/>}/>
-      <Route path='dashboard' element={<Dashboard/>}/>
+      <Route path='dashboard' element={<Dashboard/>}>
+        <Route index element={<DashboardHome/>}/>
+        <Route path='my-stats' element={<MyStats/>}/>
+        <Route path='job-feed' element={<JobFeed/>}/>
+      </Route>
     </Routes>
   </Router>
 );

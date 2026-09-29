@@ -19,7 +19,7 @@ const GetMentor = async (req, res) => {
         if (!mentor || mentor.role !== "mentor")
             return res.status(404).json({ message: "Mentor not found!" });
 
-        updated.password = undefined; // hide the pw
+        mentor.password = undefined; // hide the pw
         return res.status(200).json(mentor);
     } catch (err) {
         console.log("Error: ", err);
@@ -33,8 +33,20 @@ const UpdateMentor = async (req, res) => {
         if (!mentor || mentor.role !== "mentor")
             return res.status(404).json({ message: "Mentor not found!" });
 
-        const { password, role, ...data} = req.body; // separate role and pw from data
+        const { password, role, ...data} = req.body || {}; // separate role and pw from data
 
+        if (req.files && req.files.avatar) {
+            const avatarFile = req.files.avatar;
+
+            if (!avatarFile.mimetype.startsWith("image/")) {
+                return res.status(400).json({ message: "Avatar must be an image file." });
+            }
+
+            const fileName = `${Date.now()}-${avatarFile.name}`;
+            const uploadPath = `uploads/avatars/${fileName}`;
+            await avatarFile.mv(`./${uploadPath}`);
+            data.avatar = `/${uploadPath}`;
+        }
         await updateUser(mentor._id, data); // update with data only, not role and pw
 
         // fetch the updated one and return

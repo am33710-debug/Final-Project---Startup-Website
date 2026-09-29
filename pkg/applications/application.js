@@ -30,8 +30,17 @@ const applicationSchema = mongoose.Schema({
     acceptedStatus: {
         type: String,
         enum: ["done", "rejected", "in progress"]
+    },
+    appliedAt: {
+        type: Date
+    },
+    assignedAt: {
+        type: Date
+    },
+    finishedAt: {
+        type: Date
     }
-});
+}, { timestamps: true });
 
 const Application = mongoose.model("Application", applicationSchema, "applications");
 
@@ -71,6 +80,70 @@ const findApplicationById = async (_id) => {
 };
 
 
+// For Quick Overview:
+const getAssignedCount = async (mentorId) => { // mentorId comes from req.auth.id
+    return await Application.countDocuments({
+        mentorId,
+        status: { $in: ["accepted", "assigned"] }
+    });
+};
+
+const getAppliedCount = async (mentorId) => {
+    return await Application.countDocuments({
+        mentorId,
+        applicationType: "mentorToCompany"
+    });
+};
+
+const getFinishedCount = async (mentorId) => {
+    return await Application.countDocuments({
+        mentorId,
+        acceptedStatus: "done"
+    });
+};
+
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+const getMonthlyApplicationStats = async (mentorId, type) => {
+    const types = {
+        assigned: "assignedAt", // type = assigned -> look for assignedAt
+        applied: "appliedAt",
+        finished: "finishedAt"
+    };
+
+    const typeField = types[type];
+    if (!typeField) return null; // return null if the type isn't found in filters object
+
+    // The query which will search in MongoDB 
+    const query = {
+        mentorId: new mongoose.Types.ObjectId(mentorId) // mentorId is a string -> convert to Mongo ObjectId
+    };
+    query[typeField] = { $exists: true, $ne: null }; // must exist, cannot be null
+
+    // depending on the type, in the query object add that specific filter 
+    // to filter in the DB for
+    if (type === "assigned") query.status = { $in: ["accepted", "assigned"] };
+    if (type === "applied") query.applicationType = "mentorToCompany";
+    if (type === "finished") query.acceptedStatus = "done";
+
+    const results = await Application.aggregate([
+        { $match: query }, // filter through the query we made previously
+        { $group: { // group by:
+            _id: { $month: `$${typeField}`}, // finishedAt, createdAt... is here
+            count: { $sum: 1 } // increase by 1
+        }}
+    ]);
+
+    // Make the returning results:
+    // month: Jan, count(jobs): 3
+    // instead of: month: 0, count(jobs): 3
+    return months.map((name, index) => {
+        const found = results.find(r => r._id === index + 1);
+        return { month: name, count: found ? found.count: 0};
+    });
+};
+
 module.exports = {
-    createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById
+    createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
+    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats
 };

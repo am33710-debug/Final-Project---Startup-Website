@@ -2,10 +2,11 @@ const { validateAccount } = require("../helpers/validateFunc");
 const { applicationCreate } = require("../pkg/applications/validation");
 
 const {
-    createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById
+    createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
+    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats
 } = require("../pkg/applications/application");
 
-const { getJobById, createJob } = require("../pkg/jobs/job");
+const { getJobById, createJob, getJobsCount, getMonthlyJobCounts } = require("../pkg/jobs/job");
 const { findUserById, addJobToMentor } = require("../pkg/users/user");
 const { findStartupById, addJobToStartup } = require("../pkg/startups/startup");
 
@@ -31,6 +32,10 @@ const CreateApplication = async (req, res) => {
         const startup = await findStartupById(companyId);
         if (!startup)
             return res.status(404).json({ message: "Startup not found!" });
+
+        const appData = { ...req.body };
+        if (appData.applicationType === "mentorToCompany")
+            appData.appliedAt = new Date(); // creates a timestamp when the mentor applied for the job
 
         const newApplication = await createApplication(req.body);
         return res.status(201).json(newApplication); // 201 = pending (pending by default)
@@ -110,10 +115,18 @@ const AcceptApplication = async (req, res) => {
         else
             newStatus = "assigned";
 
-        const updated = await updateApplication(application._id, { status: newStatus });
-        await addJobToMentor(application.mentorId, application.JobId);
+        const updated = await updateApplication(application._id, { 
+            status: newStatus, 
+            assignedAt: new Date() 
+        });
+        await addJobToMentor(application.mentorId, application.jobId);
 
         return res.status(200).json(updated);
+        // Note: 
+        // There isn't a acceptedStatus: "done" for a job 
+        // This needs an endpoint and a handler 
+        // Without this, a mentor cannot mark a job as finished
+        // Look into this later on when building the Job Feed
     } catch (err) {
         console.log("Error: ", err);
         return res.status(500).send("Internal Server Error");
@@ -197,10 +210,56 @@ const CreateOffer = async (req, res) => {
         console.log("Error: ", err);
         return res.status(500).send("Internal Server Error");
     }
+};
+
+
+// For Quick Overview:
+const GetApplicationOverview = async (req, res) => {
+    try {
+        const mentorId = req.auth._id;
+
+        // wait for all to be finished before moving on
+        const [totalJobs, assigned, applied, finished] = await Promise.all([
+            getJobsCount(),
+            getAssignedCount(mentorId),
+            getAppliedCount(mentorId),
+            getFinishedCount(mentorId),
+        ]);
+
+        return res.status(200).json({ totalJobs, assigned, applied, finished });
+        // This(^) returns something like [11, 5, 2, 1], which are equivalent
+        // to: totalJobs = 11, assigned = 5... which we can use in the frontend
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+};
+
+const getMonthlyStats = async (req, res) => {
+    try {
+        const mentorId = req.auth._id;
+        // console.log("mentorId in monthly stats:", mentorId); // for debugging
+        const { type } = req.query;
+
+        let data;
+        if (type === "total")
+            data = await getMonthlyJobCounts();
+        else {
+            data = await getMonthlyApplicationStats(mentorId, type);
+            if (!data)
+                return res.status(400).json({ message: "Invalid type. Use total/asigned/finished"});
+        }
+
+        return res.status(200).json(data);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
 }
 
 
 module.exports = {
     CreateApplication, GetApplications, GetApplication, UpdateApplication, DeleteApplication,
-    AcceptApplication, RejectApplication, CreateOffer
+    AcceptApplication, RejectApplication, CreateOffer,
+    GetApplicationOverview, getMonthlyStats
 };

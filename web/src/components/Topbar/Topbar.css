@@ -1,0 +1,54 @@
+#topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+#search-bar {
+    width: 100%;
+    max-width: 340px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 999px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    outline: none;
+}
+
+#topbar-profile {
+    position: relative; /* so the dropdown can be adjusted according to this's position */
+}
+
+#topbar-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    display: block;
+}
+
+#avatar-dropdown {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    z-index: 10;
+    min-width: 160px;
+    padding: 8px 0;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+#avatar-dropdown p {
+    margin: 0;
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#avatar-dropdown p:hover {
+    background-color: #f2f0ff;
+    color: #6c5ce7;
+}

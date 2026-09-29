@@ -1,4 +1,4 @@
-import { useNavigate} from 'react-router-dom';
+import { useNavigate, NavLink } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 
 import './Sidebar.css';
@@ -12,6 +12,12 @@ import squares from '../../assets/squares.png';
 export default function Sidebar() {
     const token = localStorage.getItem('token');
     const { role } = token ? jwtDecode(token) : {};
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        localStorage.removeItem('token');
+        navigate('/login');
+    }
 
     return(
         <div>
@@ -23,35 +29,35 @@ export default function Sidebar() {
 
                 {role === "mentor" ? 
                 <div>
-                    <div id='dashboard-section' className='sidebar-item'>
+                    <NavLink to='/dashboard' id='dashboard-section' end className='sidebar-item'>
                         <img src={squares}/>
                         <p>Dashboard</p>
-                    </div>
-                    <div id='mentors-section' className='sidebar-item'>
+                    </NavLink>
+                    <NavLink to='/dashboard/my-stats' id='mystats-section' className='sidebar-item'>
                         <img src={profile}/>
-                        <p>Mentors</p>
-                    </div>
-                    <div id='jobs-section' className='sidebar-item'>
-                        <img src={disc}/>
-                        <p>Jobs</p>
-                    </div>
-                </div> : 
-                <div>
-                    <div id='dashboard-section' className='sidebar-item'>
-                        <img src={squares}/>
-                        <p>Dashboard</p>
-                    </div>
-                    <div id='mystats-section' className='sidebar-item'>
-                        <img src={profile}/>
-                        <p>My stats</p>
-                    </div>
-                    <div id='jobfeed-section' className='sidebar-item'>
+                        <p>My Stats</p>
+                    </NavLink>
+                    <NavLink to='/dashboard/job-feed' id='jobfeed-section' className='sidebar-item'>
                         <img src={disc}/>
                         <p>Job Feed</p>
-                    </div>
+                    </NavLink>
+                </div> : 
+                <div>
+                    <NavLink to='/dashboard' id='dashboard-section' end className='sidebar-item'>
+                        <img src={squares}/>
+                        <p>Dashboard</p>
+                    </NavLink>
+                    <NavLink to='/dashboard/mentors' id='mentors-section' className='sidebar-item'>
+                        <img src={profile}/>
+                        <p>Mentors</p>
+                    </NavLink>
+                    <NavLink to='/dashboard/jobs' id='jobs-section' className='sidebar-item'>
+                        <img src={disc}/>
+                        <p>Jobs</p>
+                    </NavLink>
                 </div>}
 
-                <div id='logout-card' className='sidebar-item logout-item'>
+                <div id='logout-card' className='sidebar-item logout-item' onClick={handleLogout}>
                     <img src={logout}/>
                     <p>Logout</p>
                 </div>

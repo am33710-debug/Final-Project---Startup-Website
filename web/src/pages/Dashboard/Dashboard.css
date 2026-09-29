@@ -1,0 +1,20 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f4f5fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+#dashboard-content {
+    flex: 1;
+    min-width: 0; /* lets the graph shrink instead of overflowing */
+    padding: 24px 40px;
+}
