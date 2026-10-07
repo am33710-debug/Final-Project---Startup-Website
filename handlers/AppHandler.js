@@ -37,7 +37,7 @@ const CreateApplication = async (req, res) => {
         if (appData.applicationType === "mentorToCompany")
             appData.appliedAt = new Date(); // creates a timestamp when the mentor applied for the job
 
-        const newApplication = await createApplication(req.body);
+        const newApplication = await createApplication(appData); // req.body prior
         return res.status(201).json(newApplication); // 201 = pending (pending by default)
     } catch (err) {
         console.log("Error: ", err);
@@ -165,7 +165,7 @@ const CreateOffer = async (req, res) => {
         if (req.auth.role !== "startup")
             return res.status(403).json({ message: "Only a startup can send offers!" })
 
-        const { mentorId, companyId, JobId, title, description, skillsRequired, status } = req.body;
+        const { mentorId, companyId, jobId, title, description, skillsRequired, status } = req.body;
 
         if (!mentorId || !companyId)
             return res.status(400).json({ message: "mentorId and companyId are required!" });

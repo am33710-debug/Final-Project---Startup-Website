@@ -19,8 +19,12 @@ const userSchema = mongoose.Schema({
     skills: [String],
     desc: String,
     acceptedJobs: [{
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Job"
+        job: { type: mongoose.Schema.Types.ObjectId, ref: "Job", required: true },
+        status: {
+            type: String,
+            enum: ["in_progress", "done", "rejected"],
+            default: "in_progress"
+        }
     }],
     startup: {
         type: [mongoose.Schema.Types.ObjectId],
@@ -59,11 +63,28 @@ const deleteUser = async (_id) => {
 }
 
 const addJobToMentor = async (_id, jobId) => {
-    return await User.updateOne({ _id }, { $addToSet: { acceptedJobs: jobId } });
+    return await User.updateOne(
+        { _id, "acceptedJobs.job": { $ne: jobId } }, // rejects the same job if already exists
+        { $push : { acceptedJobs: { job: jobId } } }
+    );
+}
+
+const getMentorJobs = async (_id) => {
+    const user = await User.findById(_id)
+        .select("acceptedJobs")
+        .populate("acceptedJobs.job"); // we access the ObjectId (ref: Job) in the acceptedJobs field and then display that
+    return user ? user.acceptedJobs : null;
+}
+
+const updateMentorJobStatus = async (mentorId, jobId, status) => {
+    return await User.updateOne(
+        { _id: mentorId, "acceptedJobs.job": jobId }, // access id of the mentor and its jobId inside Job (ref from acceptedJobs)
+        { $set: { "acceptedJobs.$.status": status }} // change the status of a job 
+    );
 }
 
 
 module.exports = {
     createUser, getAllMentors, updateUser, findByEmail, findUserById, deleteUser,
-    addJobToMentor
+    addJobToMentor, getMentorJobs, updateMentorJobStatus
 };

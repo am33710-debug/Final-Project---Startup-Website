@@ -1,0 +1,29 @@
+.job-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* rows layout: one card per line, content laid out horizontally - for formation */
+.job-list.list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.job-list.list .feed-card {
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    grid-template-areas:
+        "header title btn"
+        "header desc  btn";
+    align-items: center;
+    column-gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.job-list.list .feed-card-header { grid-area: header; }
+.job-list.list .feed-card-title  { grid-area: title; margin: 0; }
+.job-list.list .feed-card-desc   { grid-area: desc;  margin: 0; }
+.job-list.list .apply-btn        { grid-area: btn; }

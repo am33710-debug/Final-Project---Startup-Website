@@ -30,8 +30,10 @@ const createJob = async (data) => {
     return await newJob.save();
 };
 
-const getAllJobs = async () => {
-    return await Job.find().populate("companyId", "startupName logo");
+const getAllJobs = async (filter = {}) => {
+    return await Job.find(filter)
+        .populate("companyId", "startupName logo")
+        .sort({ createdAt: -1 }); // newest to oldest
 };
 
 const getJobById = async (_id) => {

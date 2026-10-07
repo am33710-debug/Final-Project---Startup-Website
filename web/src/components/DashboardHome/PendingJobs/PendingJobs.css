@@ -1,0 +1,66 @@
+.pending-jobs h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.pending-jobs p {
+    font-size: 11px;
+    color: #6b6b80;
+    margin-bottom: 12px;
+}
+
+#offered-jobs-message {
+    padding: 20px;
+    color: #6b6b80;
+}
+
+.offer-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 14px;
+    margin-bottom: 6px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.offer-title {
+    font-size: 12px;
+    color: #4a4a60;
+}
+
+.offer-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.accept-btn,
+.reject-btn {
+    padding: 8px 14px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.accept-btn {
+    background: #5b5bd6;
+    border: 1px solid #5b5bd6;
+    color: #fff;
+}
+
+.accept-btn:hover {
+    background: #4a4ac2;
+}
+
+.reject-btn {
+    background: #fff;
+    border: 1px solid #d6335f;
+    color: #d6335f;
+}
+
+.reject-btn:hover {
+    background: #fde6ec;
+}

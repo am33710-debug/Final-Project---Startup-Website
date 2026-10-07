@@ -1,6 +1,7 @@
-const { getAllMentors, findUserById, updateUser, deleteUser } = require("../pkg/users/user");
+const { getAllMentors, findUserById, updateUser, deleteUser, getMentorJobs } = require("../pkg/users/user");
 const { getAllStartups, findStartupById, updateStartup, deleteStartup } = require("../pkg/startups/startup");
 
+const { getMentorApplications } = require("../pkg/applications/application");
 
 // Mentors
 const GetMentors = async (req, res) => {
@@ -21,6 +22,39 @@ const GetMentor = async (req, res) => {
 
         mentor.password = undefined; // hide the pw
         return res.status(200).json(mentor);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+const GetMentorJobs = async (req, res) => {
+    try {
+        const mentorJobs = await getMentorJobs(req.params.id);
+        if (!mentorJobs)
+            return res.status(404).json({ message: "No jobs found!" });
+
+        return res.status(200).json(mentorJobs);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+const GetMentorOffers = async (req, res) => {
+    try {
+        const offers = await getMentorApplications(req.params.id, "companyToMentor");
+        return res.status(200).json(offers);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+const GetMentorApplied = async (req, res) => {
+    try {
+        const applied = await getMentorApplications(req.params.id, "mentorToCompany");
+        return res.status(200).json(applied);
     } catch (err) {
         console.log("Error: ", err);
         return res.status(500).send("Internal Server Error");
@@ -131,6 +165,7 @@ const DeleteStartup = async (req, res) => {
 
 
 module.exports = {
-    GetMentors, GetMentor, UpdateMentor, DeleteMentor,
-    GetStartups, GetStartup, UpdateStartup, DeleteStartup
+    GetMentors, GetMentor, UpdateMentor, DeleteMentor, GetMentorJobs,
+    GetStartups, GetStartup, UpdateStartup, DeleteStartup,
+    GetMentorOffers, GetMentorApplied
 }

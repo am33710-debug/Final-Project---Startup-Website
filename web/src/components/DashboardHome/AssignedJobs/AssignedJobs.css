@@ -1,0 +1,96 @@
+#assigned-jobs {
+    width: 100%;
+}
+
+#assigned-jobs h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#assigned-jobs-message {
+    padding: 20px;
+    color: #6b6b80;
+}
+
+/* Tabs */
+#filter-bar {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e6e6ef;
+}
+
+.filter-tab {
+    background: none;
+    border: none;
+    padding: 6px 0;
+    font-size: 12px;
+    color: #6b6b80;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px; /* sits on top of the bar's border */
+}
+
+.filter-tab:hover {
+    color: #5b5bd6;
+}
+
+.filter-tab.active {
+    color: #1f1f33;
+    font-weight: 600;
+    border-bottom-color: #5b5bd6;
+}
+
+/* Rows */
+#job-card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.job-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 14px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.job-title {
+    font-size: 12px;
+    color: #4a4a60;
+}
+
+.no-jobs {
+    padding: 16px;
+    font-size: 13px;
+    color: #6b6b80;
+}
+
+/* Status pills */
+.status-badge {
+    min-width: 80px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status-badge.done {
+    background: #e3f4e6;
+    color: #4c9a5a;
+}
+
+.status-badge.rejected {
+    background: #fde6ec;
+    color: #d6335f;
+}
+
+.status-badge.in_progress {
+    background: #e6e6fb;
+    color: #5b5bd6;
+}

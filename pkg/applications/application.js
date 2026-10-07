@@ -67,6 +67,11 @@ const getApplicationById = async (_id) => {
     return await populateAll(Application.findById(_id));
 };
 
+const getMentorApplications = async (mentorId, applicationType, status="pending") => {
+    return await Application.find({ mentorId, applicationType, status })
+        .populate("jobId"); // we return the entire Job document
+}
+
 const updateApplication = async (_id, data) => {
     return await Application.findByIdAndUpdate(_id, data, { new: true, runValidators: true });
 };
@@ -145,5 +150,5 @@ const getMonthlyApplicationStats = async (mentorId, type) => {
 
 module.exports = {
     createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
-    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats
+    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMentorApplications
 };

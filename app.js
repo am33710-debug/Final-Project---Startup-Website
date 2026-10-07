@@ -21,8 +21,9 @@ const {
 } = require("./handlers/AppHandler");
 
 const {
-    GetMentors, GetMentor, UpdateMentor, DeleteMentor,
-    GetStartups, GetStartup, UpdateStartup, DeleteStartup
+    GetMentors, GetMentor, UpdateMentor, DeleteMentor, GetMentorJobs,
+    GetStartups, GetStartup, UpdateStartup, DeleteStartup,
+    GetMentorOffers, GetMentorApplied
 } = require("./handlers/AccountHandler");
 
 // App Setup
@@ -36,10 +37,7 @@ app.use("/uploads", express.static("uploads"));
 //     console.log("URL:", req.url);
 //     console.log("AUTH HEADER:", req.headers.authorization);
 //     next();
-// }); // debugging for "No auth token found" when changing profile picture in My Stats
-    // Also terminal prints: TypeError: cannot destructure property password of req.body 
-    // as it is undefied at UpdateMentor (Topbar.jsx is sending this)
-
+// }); // debugging for "No auth token found" error specifically 
 app.use(
     jwt({
         secret: getSection("jwt_secret"),
@@ -85,6 +83,9 @@ app.get("/applications/stats/monthly", getMonthlyStats);
 // Mentors (create is in /auth/register)
 app.get("/mentors", GetMentors);
 app.get("/mentors/:id", GetMentor);
+app.get("/mentors/jobs/:id", GetMentorJobs); // GET all accepted jobs for a mentor
+app.get("/mentors/offers/:id", GetMentorOffers); // GET all companyToMentor applications
+app.get("/mentors/applied/:id", GetMentorApplied); // GET all mentorToCompany applications
 app.patch(
     "/mentors/:id",
     fileUpload({ limits: { fileSize: 10 * 1024 * 1024 } }),

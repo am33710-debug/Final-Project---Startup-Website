@@ -1,0 +1,19 @@
+.dashboard-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+    padding: 30px 40px;
+}
+
+#main-table {
+    min-width: 0; /* stops long rows from stretching the grid column */
+}
+
+#extra-tables {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* space between Pending Jobs and Applications Sent */
+    min-width: 0;
+    margin-top: 15px;
+}

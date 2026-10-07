@@ -1,0 +1,74 @@
+.job-feed {
+    padding: 32px 40px;
+    background: #f4f5fb;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.job-feed h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #2d2f45;
+}
+
+#job-feed-message {
+    padding: 60px;
+    text-align: center;
+    color: #8a8da6;
+}
+
+/* options bar */
+#options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.left-side-options,
+.right-side-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.option-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(30, 30, 80, 0.06);
+}
+
+.option-select label {
+    font-size: 13px;
+    color: #8a8da6;
+}
+
+.option-select select {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    color: #2d2f45;
+    cursor: pointer;
+}
+
+#card-formation-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background: #fff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(30, 30, 80, 0.06);
+    cursor: pointer;
+    color: #6c63ff;
+}

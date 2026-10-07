@@ -31,7 +31,11 @@ const CreateJob = async (req, res) => {
 
 const GetJobs = async (req, res) => {
     try {
-        const jobs = await getAllJobs();
+        const filter = {}; // blank object that is filled if the URL has a query, if empty, still gets find({}) results (all jobs) 
+        if (req.query.status) filter.status = req.query.status; // for status
+        if (req.query.skill) filter.skillsRequired = req.query.skill; // for skill instead of category
+
+        const jobs = await getAllJobs(filter);
         return res.status(200).json(jobs);
     } catch (err) {
         console.log("Error: ", err);
