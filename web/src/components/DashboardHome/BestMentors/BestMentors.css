@@ -1,0 +1,59 @@
+.best-mentors h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2b2d42;
+    margin-bottom: 16px;
+}
+
+/* white container holding all the cards */
+.best-mentors .table {
+    background: none;
+    padding: 8px 20px;
+}
+
+/* one row per mentor */
+.mentor-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f5;
+}
+
+.mentor-card:last-child {
+    border-bottom: none;
+}
+
+.mentor-card img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover; /* keeps the avatar round, not squished */
+    background: #e6e6ef; /* shows if the image is missing */
+}
+
+.mentor-name {
+    flex: 1; /* pushes the stats to the right */
+    margin: 0;
+    font-size: 14px;
+    color: #4a4a68;
+}
+
+.mentor-stats {
+    text-align: center;
+    min-width: 90px;
+}
+
+.mentor-count {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #5b5fe0;
+}
+
+.mentor-label {
+    margin: 0;
+    font-size: 11px;
+    color: #9a9ab0;
+}

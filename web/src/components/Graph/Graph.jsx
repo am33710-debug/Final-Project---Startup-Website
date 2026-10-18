@@ -4,7 +4,7 @@ import axios from 'axios';
 
 import './Graph.css';
 
-export default function Graph({ activeFilter }) { // activeFilter = type(assigned, finished, applied)
+export default function Graph({ activeFilter, role, profileId }) { // activeFilter = type(assigned, finished, applied)
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -13,18 +13,38 @@ export default function Graph({ activeFilter }) { // activeFilter = type(assigne
         if (!token) return;
 
         setLoading(true);
-        axios.get(`/applications/stats/monthly?type=${activeFilter}`, {
-            headers: { Authorization: `Bearer ${token}` }
-        })
-            .then(res => {
-                setData(res.data);
-                setLoading(false);
+
+        if (role === 'mentor') {
+            axios.get(`/applications/stats/monthly?type=${activeFilter}`, {
+                headers: { Authorization: `Bearer ${token}` }
             })
-            .catch(err => {
-                console.log("Error fetching monthly stats:", err);
-                setLoading(false);
+                .then(res => {
+                    setData(res.data);
+                    setLoading(false);
+                })
+                .catch(err => {
+                    console.log("Error fetching monthly stats:", err);
+                    setLoading(false);
+                })
+        }
+
+        if (role === 'startup') {
+            if (!profileId) return; // wait until startup profile is loaded 
+            setLoading(true);
+            
+            axios.get(`/startups/stats/monthly/${profileId}`, {
+                headers: { Authorization: `Bearer ${token}` }
             })
-    }, [activeFilter]); // run whenever activeFilter changes thus when we click a different field on the chart next to the graph
+                .then(res => {
+                    setData(res.data);
+                    setLoading(false);
+                })
+                .catch(err => {
+                    console.log("Error fetching monthly stats:", err);
+                    setLoading(false);
+                })
+        }
+    }, [activeFilter, role, profileId]); // run whenever activeFilter changes thus when we click a different field on the chart next to the graph
 
     return (
         <div id="graph-card">

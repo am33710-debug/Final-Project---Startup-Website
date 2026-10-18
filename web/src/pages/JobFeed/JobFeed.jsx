@@ -118,7 +118,11 @@ export default function JobFeed() {
             {/* notice not using the original jobs as we need to apply filters to it thus not change the original values */}
 
             {selectedJob && (
-                <ApplyModal job={selectedJob} onClose={() => setSelectedJob(null)} setSelectedJob={setSelectedJob}/>
+                <ApplyModal 
+                job={selectedJob} 
+                onClose={() => setSelectedJob(null)} 
+                setSelectedJob={setSelectedJob}
+                />
             )}
         </div>
     )

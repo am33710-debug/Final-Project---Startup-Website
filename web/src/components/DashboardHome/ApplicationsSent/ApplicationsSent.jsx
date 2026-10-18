@@ -3,15 +3,15 @@ import axios from 'axios';
 
 import './ApplicationsSent.css';
 
-export default function ApplicationsSent({ mentorId }) {
+export default function ApplicationsSent({ profileId }) {
     const [applications, setApplications] = useState(null);
     const [error, setError] = useState(false);
 
     useEffect(() => {
         const token = localStorage.getItem('token')
-        if (!token || !mentorId) return;
+        if (!token || !profileId) return;
 
-        axios.get(`/mentors/applied/${mentorId}`, {
+        axios.get(`/mentors/applied/${profileId}`, {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then(res => setApplications(res.data))
@@ -19,7 +19,7 @@ export default function ApplicationsSent({ mentorId }) {
                 console.log("Error fetching applications:", err);
                 setError(true);
             });
-    }, [mentorId]);
+    }, [profileId]);
 
     if (error) return <div id='applications-message'>Couldn't load applications</div>;
     if (!applications) return <div id='applications-message'>Loading...</div>;

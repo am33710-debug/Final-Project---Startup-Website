@@ -6,7 +6,7 @@ import './Topbar.css';
 
 import defaultAvatar from '../../assets/defaultavatar.png';
 
-export default function Topbar({ mentor, setMentor }) {
+export default function Topbar({ mentor, setMentor, role, startup, setStartup }) {
     const [dropdownOpen, setDropDownOpen] = useState(false);
     const fileInputRef = useRef(null); // to keep the image uploaded as a file (for preview/styling)
 
@@ -29,17 +29,29 @@ export default function Topbar({ mentor, setMentor }) {
 
         const formData = new FormData();
         formData.append('avatar', file); // add it in a FormData type which will be sent to the backend for processing
+        
+        if (role === 'mentor') {
+            try {
+                const res = await axios.patch(`/mentors/${_id}`, formData, {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    }
+                });
+                setMentor(res.data); // update the avatar everywhere through the passed state
+            } catch (err) {
+                console.log("Error updating avatar:", err);
+            }
+        }
 
-        try {
-            const res = await axios.patch(`/mentors/${_id}`, formData, {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    //'Content-Type': 'multipart/form-data' // adjust type of data sent (commented now because the browser automatically handles this part)
-                }
-            });
-            setMentor(res.data); // update the avatar everywhere through the passed state
-        } catch (err) {
-            console.log("Error updating avatar:", err);
+        if (role === 'startup') {
+            try {
+                const res = await axios.patch(`/startups/${_id}`, formData, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                setStartup(res.data);
+            } catch (err) {
+                console.log("Error updating avatar:", err);
+            }
         }
     }
 
@@ -50,8 +62,8 @@ export default function Topbar({ mentor, setMentor }) {
             <div id='topbar-profile'>
                 <img
                     id='topbar-avatar'
-                    src={mentor?.avatar || defaultAvatar }
-                    alt='Mentor Avatar'
+                    src={(role === 'startup' ? startup?.logo : mentor?.avatar) || defaultAvatar }
+                    alt={`${role} Avatar`}
                     onClick={handleAvatarClick}
                 />
                 

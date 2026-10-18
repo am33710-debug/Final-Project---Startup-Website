@@ -1,0 +1,16 @@
+#mentor-jobs {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 16px;
+    gap: 5px;
+}
+
+#mentor-jobs h2 {
+    color: #4a4a68;
+    margin-left: 15px;
+}
+
+.const-span {
+    color: #6c5ce7;
+}

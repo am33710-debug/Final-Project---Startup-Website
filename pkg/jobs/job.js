@@ -75,7 +75,11 @@ const getMonthlyJobCounts = async () => {
     });
 };
 
+const getJobsByCompanyId = async (companyId) => {
+    return await Job.find({ companyId }).populate("companyId");
+}
+
 module.exports = {
     createJob, getAllJobs, getJobById, updateJob, deleteJob,
-    getJobsCount, getMonthlyJobCounts
+    getJobsCount, getMonthlyJobCounts, getJobsByCompanyId,
 };

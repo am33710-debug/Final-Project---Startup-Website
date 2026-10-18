@@ -1,0 +1,11 @@
+#layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 24px 32px;
+}
+
+#error-message {
+    padding: 24px 32px;
+    color: #6b7280;
+}

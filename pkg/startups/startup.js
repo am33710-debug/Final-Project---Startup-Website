@@ -25,7 +25,7 @@ const startupSchema = mongoose.Schema({
 const Startup = mongoose.model("Startup", startupSchema, "startups");
 
 
-// CRUD - create for now, rest will come when dashboard will be made if required
+// CRUD
 const createStartup = async (data) => {
     const newStartup = new Startup(data);
     return await newStartup.save();
@@ -35,12 +35,16 @@ const getAllStartups = async () => {
     return await Startup.find();
 }
 
+const findStartupByUserId = async (userId) => {
+    return await Startup.findOne({ user: userId });
+}
+
 const findStartupById = async (_id) => {
     return await Startup.findById(_id);
 }
 
-const updateStartup = async (_id, data) => {
-    return await Startup.findByIdAndUpdate(_id, data, { new: true, runValidators: true });
+const updateStartup = async (userId, data) => {
+    return await Startup.findOneAndUpdate({ user: userId }, data);
 };
 
 const deleteStartup = async (_id) => {
@@ -56,6 +60,6 @@ const removeJobFromStartup = async (_id, jobId) => {
 }
 
 module.exports = {
-    createStartup, getAllStartups, findStartupById, updateStartup, deleteStartup,
-    addJobToStartup, removeJobFromStartup
+    createStartup, getAllStartups, findStartupByUserId, updateStartup, deleteStartup,
+    addJobToStartup, removeJobFromStartup, findStartupById,
 }

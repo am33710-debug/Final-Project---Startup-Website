@@ -3,12 +3,13 @@ const { applicationCreate } = require("../pkg/applications/validation");
 
 const {
     createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
-    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats
+    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMonthlyFinishedStats,
+    getStartupJobCounts,
 } = require("../pkg/applications/application");
 
 const { getJobById, createJob, getJobsCount, getMonthlyJobCounts } = require("../pkg/jobs/job");
-const { findUserById, addJobToMentor } = require("../pkg/users/user");
-const { findStartupById, addJobToStartup } = require("../pkg/startups/startup");
+const { findUserById, addJobToMentor, setAcceptedJobStatus, countMentors } = require("../pkg/users/user");
+const { findStartupByUserId, addJobToStartup } = require("../pkg/startups/startup");
 
 
 const CreateApplication = async (req, res) => {
@@ -29,11 +30,11 @@ const CreateApplication = async (req, res) => {
         if (!mentor || mentor.role !== "mentor")
             return res.status(404).json({ message: "Mentor not found!" });
 
-        const startup = await findStartupById(companyId);
+        const startup = await findStartupByUserId(companyId);
         if (!startup)
             return res.status(404).json({ message: "Startup not found!" });
 
-        const appData = { ...req.body };
+        const appData = { ...req.body, companyId: startup._id };
         if (appData.applicationType === "mentorToCompany")
             appData.appliedAt = new Date(); // creates a timestamp when the mentor applied for the job
 
@@ -122,11 +123,6 @@ const AcceptApplication = async (req, res) => {
         await addJobToMentor(application.mentorId, application.jobId);
 
         return res.status(200).json(updated);
-        // Note: 
-        // There isn't a acceptedStatus: "done" for a job 
-        // This needs an endpoint and a handler 
-        // Without this, a mentor cannot mark a job as finished
-        // Look into this later on when building the Job Feed
     } catch (err) {
         console.log("Error: ", err);
         return res.status(500).send("Internal Server Error");
@@ -174,7 +170,7 @@ const CreateOffer = async (req, res) => {
         if (!mentor || mentor.role !== "mentor")
             return res.status(404).json({ message: "Mentor not found!" });
 
-        const startup = await findStartupById(companyId);
+        const startup = await findStartupByUserId(companyId);
         if (!startup)
             return res.status(404).json({ message: "Startup not found!" });
 
@@ -212,6 +208,36 @@ const CreateOffer = async (req, res) => {
     }
 };
 
+const FinishApplication = async (req, res) => { // Mark job as done
+    try {
+        const application = await findApplicationById(req.params.id);
+        if (!application)
+            return res.status(404).json({ message: "Application not found!" });
+
+        if (req.auth.role !== "mentor")
+            return res.status(403).json({ message: "Only a mentor can mark a job as done!" });
+
+        if (String(application.mentorId) !== String(req.auth._id))
+            return res.status(403).json({ message: "This job isn't assigned to you!" });
+
+        if (!["accepted", "assigned"].includes(application.status))
+            return res.status(400).json({ message: "Application isn't assigned" });
+
+        if (application.acceptedStatus === "done")
+            return res.status(400).json({ message: "Job is already finished!" });
+
+        const updated = await updateApplication(application._id, {
+            acceptedStatus: "done",
+            finishedAt: new Date()
+        });
+        await setAcceptedJobStatus(application.mentorId, application.jobId, "done");
+        return res.status(200).json(updated);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+} 
+
 
 // For Quick Overview:
 const GetApplicationOverview = async (req, res) => {
@@ -237,20 +263,47 @@ const GetApplicationOverview = async (req, res) => {
 
 const getMonthlyStats = async (req, res) => {
     try {
-        const mentorId = req.auth._id;
-        // console.log("mentorId in monthly stats:", mentorId); // for debugging
         const { type } = req.query;
 
         let data;
-        if (type === "total")
+        if (req.auth.role === 'startup') 
+            data = await getMonthlyFinishedStats(req.auth._id); // _id = startup ID
+        else if (type === 'total')
             data = await getMonthlyJobCounts();
         else {
-            data = await getMonthlyApplicationStats(mentorId, type);
+            data = await getMonthlyApplicationStats(req.auth.id_id, type);
             if (!data)
-                return res.status(400).json({ message: "Invalid type. Use total/asigned/finished"});
+                return res.status(400).json({ message: "Invalid type. Use  total/assigned/finished" })
         }
 
         return res.status(200).json(data);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+const getStartupMonthlyStats = async (req, res) => {
+    try {
+        const stats = await getMonthlyFinishedStats(req.params.id);
+        return res.status(200).json(stats);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+const GetStartupOverview = async (req, res) => {
+    try {
+        const monthAgo = new Date();
+        monthAgo.setMonth(monthAgo.getMonth() - 1); // sets the month inside a Date
+
+        const [totalMentors, jobCounts] = await Promise.all([
+            countMentors(monthAgo),
+            getStartupJobCounts(req.params.id, monthAgo)
+        ]); // wait for all to be finished before proceeding 
+
+        return res.status(200).json({ totalMentors, ...jobCounts})
     } catch (err) {
         console.log("Error: ", err);
         return res.status(500).send("Internal Server Error");
@@ -261,5 +314,6 @@ const getMonthlyStats = async (req, res) => {
 module.exports = {
     CreateApplication, GetApplications, GetApplication, UpdateApplication, DeleteApplication,
     AcceptApplication, RejectApplication, CreateOffer,
-    GetApplicationOverview, getMonthlyStats
+    GetApplicationOverview, getMonthlyStats, FinishApplication,
+    getStartupMonthlyStats, GetStartupOverview,
 };

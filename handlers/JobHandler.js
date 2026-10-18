@@ -2,12 +2,15 @@ const { validateAccount } = require("../helpers/validateFunc");
 const { jobCreate } = require("../pkg/jobs/validation");
 
 const {
-    createJob, getAllJobs, getJobById, updateJob, deleteJob
+    createJob, getAllJobs, getJobById, updateJob, deleteJob,
+    getJobsByCompanyId,
 } = require("../pkg/jobs/job");
 
 const {
-    findStartupById, addJobToStartup, removeJobFromStartup
+    findStartupByUserId, addJobToStartup, removeJobFromStartup, findStartupById
 } = require("../pkg/startups/startup");
+
+const { getTakenJobIds } = require("../pkg/applications/application");
 
 
 const CreateJob = async (req, res) => {
@@ -86,4 +89,17 @@ const DeleteJob = async (req, res) => {
     }
 }
 
-module.exports = { CreateJob, GetJobs, GetJob, UpdateJob, DeleteJob };
+const GetAllStartupJobs = async (req, res) => {
+    try {
+        if (req.auth.role !== 'startup')
+            return res.status(403).json({ message: "Not allowed!" });
+
+        const jobs = await getJobsByCompanyId(req.params.companyId);
+        return res.status(200).json(jobs);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+module.exports = { CreateJob, GetJobs, GetJob, UpdateJob, DeleteJob, GetAllStartupJobs, };

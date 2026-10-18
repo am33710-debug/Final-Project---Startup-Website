@@ -147,6 +147,7 @@ const Login = async (req, res) => {
             email: account.email,
             role: account.role
         }
+
         const token = jwt.sign(payload, getSection("jwt_secret"), { expiresIn: "6h" });
 
         return res.status(200).send({ token });

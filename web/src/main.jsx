@@ -14,6 +14,9 @@ import Dashboard from './pages/Dashboard/Dashboard';
 import DashboardHome from './pages/DashboardHome/DashboardHome';
 import MyStats from './pages/MyStats/MyStats';
 import JobFeed from './pages/JobFeed/JobFeed';
+import Mentors from './pages/Mentors/Mentors';
+import MentorDetails from './pages/MentorDetails/MentorDetails';
+import Jobs from './pages/Jobs/Jobs';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root')).render(
@@ -37,6 +40,10 @@ const root = ReactDOM.createRoot(document.getElementById('root')).render(
         <Route index element={<DashboardHome/>}/>
         <Route path='my-stats' element={<MyStats/>}/>
         <Route path='job-feed' element={<JobFeed/>}/>
+        <Route path='mentors' element={<Mentors/>}/>
+        <Route path='mentors/:mentorId' element={<MentorDetails/>}/>
+        <Route path='jobs' element={<Jobs/>}/>
+        <Route path='*' element={<h2>Page not found</h2>}/>
       </Route>
     </Routes>
   </Router>

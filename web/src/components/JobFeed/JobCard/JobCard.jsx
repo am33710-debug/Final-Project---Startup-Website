@@ -1,6 +1,6 @@
 import './JobCard.css';
 
-export default function JobCard({ job, setSelectedJob }) {
+export default function JobCard({ job, setSelectedJob, startupView }) {
     const company = job.companyId;
 
     return(
@@ -13,9 +13,17 @@ export default function JobCard({ job, setSelectedJob }) {
             <h3 className='feed-card-title'>{job.title}</h3>
             <p className='feed-card-desc'>{job.description}</p>
 
-            <button className='apply-btn' onClick={() => setSelectedJob(job)}>
-                Apply
-            </button>
+            {startupView ? (
+                <div className='feed-card-footer'>
+                    <button className='view-btn' onClick={() => setSelectedJob?.(job)}>
+                        View More
+                    </button>
+                </div>
+            ) : (
+                <button className='apply-btn' onClick={() => setSelectedJob(job)}>
+                    Apply
+                </button>
+            )}
         </div>
     )
 }

@@ -1,7 +1,9 @@
 const { getAllMentors, findUserById, updateUser, deleteUser, getMentorJobs } = require("../pkg/users/user");
-const { getAllStartups, findStartupById, updateStartup, deleteStartup } = require("../pkg/startups/startup");
 
-const { getMentorApplications } = require("../pkg/applications/application");
+const { createStartup, getAllStartups, findStartupByUserId, updateStartup, deleteStartup,
+    addJobToStartup, removeJobFromStartup } = require("../pkg/startups/startup");
+
+const { getMentorApplications, getStartupJobs, getBestMentors } = require("../pkg/applications/application");
 
 // Mentors
 const GetMentors = async (req, res) => {
@@ -22,6 +24,16 @@ const GetMentor = async (req, res) => {
 
         mentor.password = undefined; // hide the pw
         return res.status(200).json(mentor);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+const GetBestMentors = async (req, res) => {
+    try {
+        const mentors = await getBestMentors();
+        return res.status(200).json(mentors);
     } catch (err) {
         console.log("Error: ", err);
         return res.status(500).send("Internal Server Error");
@@ -121,7 +133,7 @@ const GetStartups = async (req, res) => {
 
 const GetStartup = async (req, res) => {
     try {
-        const startup = await findStartupById(req.params.id);
+        const startup = await findStartupByUserId(req.params.id);
         if (!startup)
             return res.status(404).json({ message: "Startup not found!" });
 
@@ -132,15 +144,41 @@ const GetStartup = async (req, res) => {
     }
 }
 
+const GetStartupJobs = async (req, res) => {
+    try {
+        if (req.auth.role !== 'startup')
+            return res.status(403).json({ message: "Not allowed!" });
+
+        const jobs = await getStartupJobs(req.params.id);
+        return res.status(200).json(jobs);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
 const UpdateStartup = async (req, res) => {
     try {
-        const { user, ...data } = req.body; // separate the user(mentor) from the startup
+        const { password, role, ...data } = req.body || {}; // separate the user(mentor) from the startup
 
-        const startup = await updateStartup(req.params.id, data);
-        if (!startup)
-            return res.status(404).json({ message: "Startup not found!" });
+        if (req.files && req.files.avatar) {
+            const logoFile = req.files.avatar;
 
-        return res.status(200).json(startup);
+            if (!logoFile.mimetype.startsWith("image/")) {
+                return res.status(400).json({ message: "Avatar must be an image file." });
+            }
+
+            const fileName = `${Date.now()}-${logoFile.name}`;
+            const uploadPath = `uploads/logos/${fileName}`;
+            await logoFile.mv(`./${uploadPath}`);
+            data.logo = `/${uploadPath}`;
+        }
+        await updateStartup(req.params.id, data); // update with data only, not role and pw
+
+        // fetch the updated one and return
+        const updated = await findStartupByUserId(req.params.id);
+        updated.password = undefined; // hide the pw
+        return res.status(200).json(updated);
     } catch (err) {
         console.log("Error: ", err);
         return res.status(500).send("Internal Server Error");
@@ -167,5 +205,5 @@ const DeleteStartup = async (req, res) => {
 module.exports = {
     GetMentors, GetMentor, UpdateMentor, DeleteMentor, GetMentorJobs,
     GetStartups, GetStartup, UpdateStartup, DeleteStartup,
-    GetMentorOffers, GetMentorApplied
+    GetMentorOffers, GetMentorApplied, GetStartupJobs, GetBestMentors,
 }

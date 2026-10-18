@@ -85,7 +85,7 @@ const findApplicationById = async (_id) => {
 };
 
 
-// For Quick Overview:
+// For Quick Overview: (mentor side)
 const getAssignedCount = async (mentorId) => { // mentorId comes from req.auth.id
     return await Application.countDocuments({
         mentorId,
@@ -106,6 +106,22 @@ const getFinishedCount = async (mentorId) => {
         acceptedStatus: "done"
     });
 };
+
+// For Quick Overview: (startup side)
+const getStartupJobs = async (companyId) => {
+    const applications = await Application.find({
+        companyId,
+        status: { $in: ["accepted", "assigned", "rejected"] }
+    }).populate("jobId");
+
+    return applications.map(app => {
+        let status = "in_progress";
+        if (app.status === 'rejected') status = "rejected";
+        else if (app.acceptedStatus === 'done') status = "done";
+
+        return { _id: app._id, job: app.jobId, status};
+    });
+}
 
 const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -148,7 +164,68 @@ const getMonthlyApplicationStats = async (mentorId, type) => {
     });
 };
 
+const getMonthlyFinishedStats = async (companyId) => {
+    const results = await Application.aggregate([
+        { $match: {
+            companyId: new mongoose.Types.ObjectId(companyId),
+            acceptedStatus: "done",
+            finishedAt: { $ne: null }
+        }},
+        { $group: { _id: { $month: "$finishedAt" }, count: { $sum: 1} } }
+    ]);
+
+    return months.map((name, index) => {
+        const found = results.find(r => r._id === index + 1);
+        return { month: name, count: found ? found.count : 0};
+    });
+}
+
+const getStartupJobCounts = async (companyId, since) => {
+    const [assignedJobs, finishedJobs] = await Promise.all([
+        Application.countDocuments({ companyId, status: "assigned" }),
+        Application.countDocuments({
+            companyId,
+            acceptedStatus: "done",
+            finishedAt: { $gte: since }
+        })
+    ]);
+
+    return { assignedJobs, finishedJobs };
+}
+
+const getBestMentors = async (limit = 3) => {
+    return await Application.aggregate([
+        // only finished jobs
+        { $match: { acceptedStatus: "done" } },
+
+        // one row per mentor, counting their finished jobs
+        { $group: { _id: "$mentorId", completedJobs: { $sum: 1 } } },
+
+        // best first, keep the top ones
+        { $sort: { completedJobs: -1 } },
+        { $limit: limit },
+
+        // pull in the mentor's user document
+        { $lookup: {
+            from: "users",
+            localField: "_id",
+            foreignField: "_id",
+            as: "mentor"
+        } },
+        { $unwind: "$mentor" },
+
+        // return only what the card needs (no password hash)
+        { $project: {
+            _id: "$mentor._id",
+            username: "$mentor.username",
+            avatar: "$mentor.avatar",
+            completedJobs: 1
+        } }
+    ]);
+};
+
 module.exports = {
     createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
-    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMentorApplications
+    getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMentorApplications, getMonthlyFinishedStats,
+    getStartupJobs, getBestMentors, getStartupJobCounts,
 };

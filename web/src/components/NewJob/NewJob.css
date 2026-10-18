@@ -1,0 +1,52 @@
+.modal-box label {
+    display: block;
+    margin: 16px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #9a9db3;
+}
+
+.modal-box input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    font-size: 14px;
+    color: #4a4d63;
+    border: 1px solid #e3e4ee;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.modal-box input::placeholder {
+    color: #c3c5d6;
+}
+
+.modal-box input:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.15);
+}
+
+.create-job-btn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #6c5ce7;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.create-job-btn:hover {
+    background: #5b4bd5;
+}
+
+.create-job-btn:active {
+    transform: scale(0.98);
+}

@@ -43,15 +43,15 @@ export default function Sidebar() {
                     </NavLink>
                 </div> : 
                 <div>
-                    <NavLink to='/dashboard' id='dashboard-section' end className='sidebar-item'>
+                    <NavLink to='/dashboard' end className='sidebar-item'>
                         <img src={squares}/>
                         <p>Dashboard</p>
                     </NavLink>
-                    <NavLink to='/dashboard/mentors' id='mentors-section' className='sidebar-item'>
+                    <NavLink to='/dashboard/mentors' className='sidebar-item'>
                         <img src={profile}/>
                         <p>Mentors</p>
                     </NavLink>
-                    <NavLink to='/dashboard/jobs' id='jobs-section' className='sidebar-item'>
+                    <NavLink to='/dashboard/jobs' className='sidebar-item'>
                         <img src={disc}/>
                         <p>Jobs</p>
                     </NavLink>

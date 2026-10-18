@@ -16,26 +16,38 @@ const label_status = {
     in_progress: 'IN PROGRESS',
 };
 
-export default function AssignedJobs({ mentorId, activeStatus, setActiveStatus }) {
-    const [jobs, setJobs] = useState(null);
+export default function AssignedJobs({ profileId, activeStatus, setActiveStatus, role }) {
+    const [jobs, setJobs] = useState(null); // holds the jobs (either for mentor or startup)
     const [error, setError] = useState(false);
 
     useEffect(() => {
         const token = localStorage.getItem('token');
-        if (!token || !mentorId) return;
+        if (!token || !profileId) return;
 
-        axios.get(`/mentors/jobs/${mentorId}`, {
-            headers: { Authorization: `Bearer ${token}` } // send the mentorId to backend
-        })
-            .then(res => {
-                //console.log('jobs:', JSON.stringify(res.data, null, 2));
-                setJobs(res.data);
+        if (role === 'mentor') {
+            axios.get(`/mentors/jobs/${profileId}`, {
+                headers: { Authorization: `Bearer ${token}` } // send the mentorId to backend
             })
-            .catch(err => {
-                console.log("Error fetching jobs:", err),
-                setError(true);
-            });
-    }, [mentorId]);
+                .then(res => {
+                    setJobs(res.data);
+                })
+                .catch(err => {
+                    console.log("Error fetching jobs:", err),
+                    setError(true);
+                });
+        }
+
+        if (role === 'startup') {
+            axios.get(`/startups/jobs/${profileId}`, {
+                    headers: { Authorization: `Bearer ${token}` }
+            })
+                .then(res => setJobs(res.data))
+                .catch(err => {
+                    console.log("Error fetching jobs:", err),
+                    setError(true);
+                });
+        }
+    }, [profileId, role]);
 
     if (error) return <div id='assigned-jobs-message'>Couldn't load jobs</div>;
     if (!jobs) return <div id='assigned-jobs-message'>Loading...</div>;

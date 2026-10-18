@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode'
 
@@ -35,7 +34,7 @@ export default function ApplyModal({ job, onClose, setSelectedJob }) {
     return(
         <div className='modal'>
             <div className='modal-box'>
-                <div className='modal-heaader'>
+                <div className='modal-header'>
                     <img className='modal-logo' src={company?.logo}/>
                     <span className='modal-company'>{company?.startupName}</span>
                     <button className='modal-x' onClick={onClose}>x</button>

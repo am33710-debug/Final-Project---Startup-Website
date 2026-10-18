@@ -1,0 +1,14 @@
+#mentor-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.middle-span {
+    display: flex;
+    gap: 10px;
+}
+
+.bottom-span {
+    max-width: 350px;
+}

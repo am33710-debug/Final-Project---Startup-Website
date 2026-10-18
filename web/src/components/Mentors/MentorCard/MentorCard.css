@@ -1,0 +1,62 @@
+.mentor-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    max-width: 1000px;
+}
+
+.mentor-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.mentor-card img {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.mentor-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mentor-name {
+    margin: 0 0 4px;
+    font-size: 16px;
+}
+
+.mentor-phone {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.mentor-details {
+    margin: 0 0 4px;
+    font-size: 12px;
+    color: #374151;
+    overflow: hidden;
+}
+
+.mentor-card button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #6c5ce7;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mentor-card button:hover {
+    background: #5a4bd1;
+}

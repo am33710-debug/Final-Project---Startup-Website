@@ -3,7 +3,7 @@ import axios from 'axios';
 
 import './PendingJobs.css';
 
-export default function PendingJobs({ mentorId }) {
+export default function PendingJobs({ profileId }) {
     const [offers, setOffers] = useState(null);
     const [error, setError] = useState(false);
 
@@ -13,9 +13,9 @@ export default function PendingJobs({ mentorId }) {
     // so it appears in the pending jobs section
     useEffect(() => {
         const token = localStorage.getItem('token');
-        if (!token || !mentorId) return;
+        if (!token || !profileId) return;
 
-        axios.get(`/mentors/offers/${mentorId}`, {
+        axios.get(`/mentors/offers/${profileId}`, {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then(res => setOffers(res.data))
@@ -23,7 +23,7 @@ export default function PendingJobs({ mentorId }) {
                 console.log("Error fetching offers:", err);
                 setError(true);
             });
-    }, [mentorId]);
+    }, [profileId]);
 
     if (error) return <div id='offered-jobs-message'>Couldn't load job offers</div>;
     if (!offers) return <div id='offered-jobs-message'>Loading...</div>;

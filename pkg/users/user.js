@@ -31,7 +31,7 @@ const userSchema = mongoose.Schema({
         ref: "Startup",
         default: [] // multiple startups to a single mentor
     }
-});
+}, {timestamps: true});
 
 const User = mongoose.model("User", userSchema, "users");
 
@@ -45,6 +45,14 @@ const createUser = async (data) => {
 const getAllMentors = async () => {
     return await User.find({ role: "mentor" }).select("-password");
 }
+
+const countMentors = async (since) => {
+    return await User.countDocuments({
+        role: "mentor",
+        // User has no createdAt, so use the timestamp built into every _id
+        _id: { $gte: mongoose.Types.ObjectId.createFromTime(Math.floor(since.getTime() / 1000)) }
+    });
+};
 
 const updateUser = async (_id, data) => {
     return await User.updateOne({ _id }, data);
@@ -69,6 +77,13 @@ const addJobToMentor = async (_id, jobId) => {
     );
 }
 
+const setAcceptedJobStatus = async (_id, jobId, status) => {
+    return await User.updateOne(
+        { _id, "acceptedJobs.job": jobId },
+        { $set: { "acceptedJobs.$.status": status } }
+    );
+}
+
 const getMentorJobs = async (_id) => {
     const user = await User.findById(_id)
         .select("acceptedJobs")
@@ -86,5 +101,6 @@ const updateMentorJobStatus = async (mentorId, jobId, status) => {
 
 module.exports = {
     createUser, getAllMentors, updateUser, findByEmail, findUserById, deleteUser,
-    addJobToMentor, getMentorJobs, updateMentorJobStatus
+    addJobToMentor, getMentorJobs, updateMentorJobStatus, setAcceptedJobStatus,
+    countMentors,
 };
