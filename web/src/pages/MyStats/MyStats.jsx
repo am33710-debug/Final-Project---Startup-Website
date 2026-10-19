@@ -22,8 +22,8 @@ export default function MyStats() {
             </div>
 
             <div id='my-stats-bottom'>
-                <Graph activeFilter={activeFilter}/>
-                <Overview activeFilter={activeFilter} setActiveFilter={setActiveFilter}/>
+                <Graph activeFilter={activeFilter} role='mentor'/>
+                <Overview activeFilter={activeFilter} setActiveFilter={setActiveFilter} role='mentor'/>
             </div>
         </div>
     )

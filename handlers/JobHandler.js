@@ -102,4 +102,22 @@ const GetAllStartupJobs = async (req, res) => {
     }
 }
 
-module.exports = { CreateJob, GetJobs, GetJob, UpdateJob, DeleteJob, GetAllStartupJobs, };
+const GetMyJobs = async (req, res) => {
+    try {
+        if (req.auth.role !== 'startup')
+            return res.status(403).json({ message: "Not allowed!" });
+
+        const startup = await findStartupByUserId(req.auth._id);
+        if (!startup)
+            return res.status(404).json({ message: "Startup not found!" });
+
+        const jobs = await getJobsByCompanyId(startup._id);
+        return res.status(200).json(jobs);
+    } catch (err) {
+        console.log("Error: ", err);
+        return res.status(500).send("Internal Server Error");
+    }
+}
+
+module.exports = { CreateJob, GetJobs, GetJob, UpdateJob, DeleteJob, 
+    GetAllStartupJobs, GetMyJobs, };

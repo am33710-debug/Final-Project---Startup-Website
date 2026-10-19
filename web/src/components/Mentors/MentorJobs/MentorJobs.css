@@ -14,3 +14,24 @@
 .const-span {
     color: #6c5ce7;
 }
+
+.offer-job-btn {
+    background: #6c5ce7;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    margin: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.offer-job-btn:hover {
+    background: #5a4bd1;
+}
+
+.offer-job-btn:active {
+    transform: scale(0.97);
+}

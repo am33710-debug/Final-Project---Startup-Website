@@ -7,6 +7,7 @@ export default function Overview({ activeFilter, setActiveFilter, role, profileI
     const [overview, setOverview] = useState(null);
 
     useEffect(() => {
+        //console.log("role:", role, "| profileId:", profileId, "| token:", !!localStorage.getItem('token'));
         const token = localStorage.getItem('token');
         if (!token || !role) return;
         if (role === 'startup' && !profileId) return; 

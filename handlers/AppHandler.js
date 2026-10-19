@@ -159,26 +159,32 @@ const RejectApplication = async (req, res) => {
 const CreateOffer = async (req, res) => {
     try {
         if (req.auth.role !== "startup")
-            return res.status(403).json({ message: "Only a startup can send offers!" })
+            return res.status(403).json({ message: "Only a startup can send offers!" });
 
-        const { mentorId, companyId, jobId, title, description, skillsRequired, status } = req.body;
+        const mentorId = req.params.id;
+        const { jobId, title, description, skillsRequired, status } = req.body; // companyId was here previously
 
-        if (!mentorId || !companyId)
-            return res.status(400).json({ message: "mentorId and companyId are required!" });
+        if (!mentorId)
+            return res.status(400).json({ message: "mentorId is required!" });
 
         const mentor = await findUserById(mentorId);
         if (!mentor || mentor.role !== "mentor")
             return res.status(404).json({ message: "Mentor not found!" });
 
-        const startup = await findStartupByUserId(companyId);
+        const startup = await findStartupByUserId(req.auth._id); // previously was companyId
         if (!startup)
             return res.status(404).json({ message: "Startup not found!" });
+
+        const companyId = startup._id;
 
         let job;
         if (jobId) {
             job = await getJobById(jobId);
             if (!job)
                 return res.status(404).json({ message: "Job not found!" });
+
+            if (String(job.companyId._id) !== String(companyId))
+                return res.status(403).json({ message: "This job doesn't belong to you!" });
         } else {
             if (!title || !description)
                 return res.status(400).json({ message: "Send a jobId, title or description!" });

@@ -12,7 +12,8 @@ const { getSection } = require("./pkg/config/index");
 
 const { Register, Login, forgotPassword } = require("./handlers/AuthHandler");
 
-const { CreateJob, GetJobs, GetJob, UpdateJob, DeleteJob, GetAllStartupJobs, } = require("./handlers/JobHandler");
+const { CreateJob, GetJobs, GetJob, UpdateJob, DeleteJob, 
+    GetAllStartupJobs, GetMyJobs, } = require("./handlers/JobHandler");
 
 const {
     CreateApplication, GetApplications, GetApplication, UpdateApplication, DeleteApplication,
@@ -60,7 +61,8 @@ app.post("/auth/forgot-password", forgotPassword);
 // Jobs Handling
 app.post("/jobs", CreateJob);
 app.get("/jobs", GetJobs);
-app.get("/jobs/startup/:companyId", GetAllStartupJobs); // GET all jobs - adequate to new conditions (GetJobs doesn't cut it)
+app.get("/jobs/startup/:companyId", GetAllStartupJobs); // GET all jobs - adequate to new conditions (GetJobs isn't adequate)
+app.get("/jobs/mine", GetMyJobs); // GET all jobs for offer job button dropdown menu in View Mentor
 app.get("/jobs/:id", GetJob);
 app.patch("/jobs/:id", UpdateJob);
 app.delete("/jobs/:id", DeleteJob);
@@ -115,12 +117,6 @@ app.delete("/startups/:id", DeleteStartup);
 app.listen(getSection("port"), () => 
     console.log(`Server opened at port ${getSection("port")}`)
 );
-
-// Problems to Fix:
-// Mission 7, 1st Page:
-// BestMentors.jsx + css - setup only, everything is imported
-// AssignedJobs.jsx doesn't load - stuck at Loading... - find solution -> Test before fixing!
-// Everything else here is done, only needs testing
 
 // Test Mentor account credentials:
 // Email: testmentor@gmail.com

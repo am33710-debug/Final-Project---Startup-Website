@@ -9,6 +9,7 @@ export default function Graph({ activeFilter, role, profileId }) { // activeFilt
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        //console.log("role:", role, "| profileId:", profileId, "| token:", !!localStorage.getItem('token'));
         const token = localStorage.getItem('token');
         if (!token) return;
 
