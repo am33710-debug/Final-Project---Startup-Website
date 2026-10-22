@@ -33,6 +33,7 @@ export default function ChatBox({ messages, handleSend, isLoading }) {
                 ))}
 
                 {isLoading && <div className='ai-message'>Loading...</div>}
+                <div ref={bottomRef}/> {/* The ref points here, so the "bottom" is reached through this */}
             </div>
 
             <div className='chat-input-bar'>
