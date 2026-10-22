@@ -8,6 +8,7 @@ import profile from '../../assets/profile.png';
 import disc from '../../assets/disc.png';
 import logout from '../../assets/logout.png';
 import squares from '../../assets/squares.png';
+import ai from '../../assets/chat-bot.png';
 
 export default function Sidebar() {
     const token = localStorage.getItem('token');
@@ -16,6 +17,7 @@ export default function Sidebar() {
 
     const handleLogout = () => {
         localStorage.removeItem('token');
+        localStorage.removeItem('aiMessages'); // remove the saved AI messages from the assistant when logging out
         navigate('/login');
     }
 
@@ -41,6 +43,10 @@ export default function Sidebar() {
                         <img src={disc}/>
                         <p>Job Feed</p>
                     </NavLink>
+                    <NavLink to='/dashboard/ai-assistant' className='sidebar-item'>
+                        <img src={ai}/>
+                        <p>AI Assistant</p>
+                    </NavLink>
                 </div> : 
                 <div>
                     <NavLink to='/dashboard' end className='sidebar-item'>
@@ -54,6 +60,10 @@ export default function Sidebar() {
                     <NavLink to='/dashboard/jobs' className='sidebar-item'>
                         <img src={disc}/>
                         <p>Jobs</p>
+                    </NavLink>
+                    <NavLink to='/dashboard/ai-assistant' className='sidebar-item'>
+                        <img src={ai}/>
+                        <p>AI Assistant</p>
                     </NavLink>
                 </div>}
 

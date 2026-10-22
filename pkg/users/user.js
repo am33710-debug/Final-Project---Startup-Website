@@ -99,8 +99,20 @@ const updateMentorJobStatus = async (mentorId, jobId, status) => {
 }
 
 
+// For AI 
+const getMentorsForAI = async () => {
+    return await User.find({ role: "mentor" })
+        .select("username skills desc")
+        .lean(); // return JSON, not full mongoose documents
+}
+
+const getMentorForAI = async (_id) => { // for the getJobsForAI function - work in tandem 
+    return await User.findById(_id).select("skills").lean();
+};
+
+
 module.exports = {
     createUser, getAllMentors, updateUser, findByEmail, findUserById, deleteUser,
     addJobToMentor, getMentorJobs, updateMentorJobStatus, setAcceptedJobStatus,
-    countMentors,
+    countMentors, getMentorsForAI, getMentorForAI
 };

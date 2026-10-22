@@ -17,6 +17,7 @@ import JobFeed from './pages/JobFeed/JobFeed';
 import Mentors from './pages/Mentors/Mentors';
 import MentorDetails from './pages/MentorDetails/MentorDetails';
 import Jobs from './pages/Jobs/Jobs';
+import AIAssistant from './pages/AIAssistant/AIAssistant';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root')).render(
@@ -43,6 +44,7 @@ const root = ReactDOM.createRoot(document.getElementById('root')).render(
         <Route path='mentors' element={<Mentors/>}/>
         <Route path='mentors/:mentorId' element={<MentorDetails/>}/>
         <Route path='jobs' element={<Jobs/>}/>
+        <Route path='ai-assistant' element={<AIAssistant/>}/>
         <Route path='*' element={<h2>Page not found</h2>}/>
       </Route>
     </Routes>

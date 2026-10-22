@@ -25,6 +25,7 @@ export default function Login() {
             const res = await axios.post(`${API_URL}/auth/login`, { email, password });
             const { token } = res.data;
             localStorage.setItem('token', token);
+            localStorage.removeItem('aiMessages'); // start every login with a fresh start
             navigate('/dashboard');
         } catch (err) {
             setError(err.message || "Login Failed. Try again");

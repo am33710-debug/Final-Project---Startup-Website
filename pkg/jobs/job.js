@@ -79,7 +79,15 @@ const getJobsByCompanyId = async (companyId) => {
     return await Job.find({ companyId }).populate("companyId");
 }
 
+
+// For AI
+const getJobsForAI = async () => {
+    return await Job.find({ status: "Open" })
+        .select("title description skillsRequired")
+        .lean(); // return JSON not entire mongo documents
+}
+
 module.exports = {
     createJob, getAllJobs, getJobById, updateJob, deleteJob,
-    getJobsCount, getMonthlyJobCounts, getJobsByCompanyId,
+    getJobsCount, getMonthlyJobCounts, getJobsByCompanyId, getJobsForAI,
 };
