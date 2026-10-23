@@ -28,7 +28,7 @@ const {
     GetMentorOffers, GetMentorApplied, GetStartupJobs, GetBestMentors,
 } = require("./handlers/AccountHandler");
 
-const { handleChatRequest, handleChatMentors, handleChatJobs } = require("./handlers/AiHandler"); // AI Services Handler
+const { handleChatRequest, handleChatMentors, handleChatJobs, generateAIDescription } = require("./handlers/AiHandler"); // AI Services Handler
 
 // App Setup
 const app = express();
@@ -118,6 +118,7 @@ app.delete("/startups/:id", DeleteStartup);
 //app.post("/api/ai/test", handleChatRequest); // testing the API
 app.post("/ai/chat/jobs", handleChatJobs); // jobs because AI shows jobs to mentors
 app.post("/ai/chat/mentors", handleChatMentors); // mentors because AI shows mentors to startups
+app.post("/ai/chat/job-description", generateAIDescription); // generate ai description for a new job (startups only)
 
 // Open Server
 app.listen(getSection("port"), () => 

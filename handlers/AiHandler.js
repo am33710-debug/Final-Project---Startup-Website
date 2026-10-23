@@ -127,7 +127,7 @@ const handleChatJobs = async (req, res) => {
         Question: ${prompt}
         `;
 
-        const aiResponse = await chatWithAI(fullPrompt); // send the full prompt to the AI
+        const aiResponse = await chatWithAI(fullPrompt); // send the full prompt to the AI - Generate
         return res.status(200).json(aiResponse); // give the response to frontend
     } catch (err) {
         return res.status(500).json({
@@ -137,5 +137,44 @@ const handleChatJobs = async (req, res) => {
     }
 };
 
+const generateAIDescription = async (req, res) => {
+    try {
+        if (req.auth.role !== "startup")
+            return res.status(403).json({
+                success: false,
+                error: "Forbidden"
+            });
 
-module.exports = { handleChatRequest, handleChatMentors, handleChatJobs }
+        const { jobTitle, jobSkills } = req.body; // Retrieve data
+        if (!jobTitle || !jobSkills)
+            return res.status(400).json({
+                success: false,
+                error: "Job title and/or skills are missing"
+            });
+        
+        // Augment
+        const systemMessage =
+            "You're an expert job recruiter. Generate a description of maximum 50 words for the job with the provided information"+
+            "Answer in plain text without Markdown (no asterisks, no headings). Keep it short, max 5 sentences. " +
+            "If a list is needed, put each item on its own line starting with '- '. " +
+            "Only use the data provided, and if the data doesn't contain the answer, say so.";
+
+        const fullPrompt = `
+            ${systemMessage}
+            Job Title: ${jobTitle}
+            Job Skills: ${jobSkills}
+        `;
+
+        // Generate
+        const aiResponse = await chatWithAI(fullPrompt); // send the full prompt to the AI 
+        return res.status(200).json(aiResponse); // give the response to frontend
+    } catch (err) {
+       return res.status(500).json({
+            success: false,
+            error: err.message
+        }); 
+    }
+};
+
+
+module.exports = { handleChatRequest, handleChatMentors, handleChatJobs, generateAIDescription }

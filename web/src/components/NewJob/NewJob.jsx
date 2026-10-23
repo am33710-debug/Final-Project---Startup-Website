@@ -8,10 +8,10 @@ export default function NewJob({ company, onClose }) {
     const [jobDesc, setJobDesc] = useState('');
     const [jobSkills, setJobSkills] = useState([]);
     
-    const createNewJob = async () => {
-        const token = localStorage.getItem('token');
-        if (!token || !company?._id) return;
+    const token = localStorage.getItem('token');
+    if (!token || !company?._id) return;
 
+    const createNewJob = async () => {
         try {
             await axios.post('/jobs', {
                 companyId: company._id,
@@ -19,11 +19,28 @@ export default function NewJob({ company, onClose }) {
                 description: jobDesc,
                 skillsRequired: jobSkills
             }, {
-            headers: { Authorization: `Bearer ${token}`}
+            headers: { Authorization: `Bearer ${token}` }
         });
         onClose(); // close the modal after successful creation of new job
         } catch (err) {
             console.log("Error creating job:", err);
+        }
+    }
+
+    const AIDesc = async () => {
+        try {
+            const res = await axios.post('/ai/chat/job-description', {
+                jobTitle: jobTitle,
+                jobSkills: jobSkills
+            }, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            if (res.data.success)
+                setJobDesc(res.data.answer);
+            else 
+                console.log("Error generating description:", err)
+        } catch (err) {
+            console.log("Error fetching AI response:", err);
         }
     }
 
@@ -60,6 +77,7 @@ export default function NewJob({ company, onClose }) {
                 />
 
                 <button className='create-job-btn' onClick={createNewJob}>Create Job</button>
+                <button className='create-job-btn' onClick={AIDesc}>AI-Generated Description</button>
             </div>
         </div>
     )

@@ -26,6 +26,6 @@ const chatWithAI = async (prompt) => {
             error: err.message
         }
     }
-}
+};
 
 module.exports = { chatWithAI };
