@@ -27,7 +27,7 @@ export default function Jobs() {
                 console.log("Error fetching jobs:", err);
                 setError(true);
             })
-    }, [startup?._id]);
+    }, [startup?._id, jobs]);
 
     if (error) return <div>Couldn't load jobs</div>
     if (!jobs) return <div>Loading...</div>

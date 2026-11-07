@@ -89,7 +89,7 @@ export default function JobFeed() {
                         <label>Skills Required: </label>
 
                         <select value={skill} onChange={(e) => setSkill(e.target.value)}>
-                            <option value='All'>All</option>
+                            <option value='all'>All</option>
                             <option value='NodeJS'>NodeJS</option>
                             <option value='React'>React</option>
                             <option value='Finance'>Finance</option>

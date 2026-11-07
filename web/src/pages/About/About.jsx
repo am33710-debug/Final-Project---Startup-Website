@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom';
+
 import mentorMedia from '../../assets/mentor-smedia.png';
 
 import ian from '../../assets/mentor-imgs/ian.png';
@@ -10,16 +12,18 @@ import james from '../../assets/mentor-imgs/james.png';
 import './About.css';
 
 export default function About() {
+    const navigate = useNavigate();
+
     return (
         <div>
             <div id='head-container'>
                 <h1>Meet our team members</h1>
                 <p>We focus on the details of everything we do, to help businesses</p>
-                <button className='btn-primary'>→ Get in touch</button>
+                <button className='btn-primary' onClick={() => navigate('/contact')}>→ Get in touch</button>
             </div>
 
             <div id='team'>
-                <div className='mentor-card'>
+                <div className='mentor-card-about'>
                     <img src={ian} id='person'/>
                     <h2 id='name'>Ian Sorell</h2>
                     <p id='role'>CEO</p>
@@ -27,7 +31,7 @@ export default function About() {
                     <img src={mentorMedia}/>
                 </div>
 
-                <div className='mentor-card'>
+                <div className='mentor-card-about'>
                     <img src={maya} id='person'/>
                     <h2 id='name'>Maya Matt</h2>
                     <p id='role'>Founder</p>
@@ -35,7 +39,7 @@ export default function About() {
                     <img src={mentorMedia}/>
                 </div>
 
-                <div className='mentor-card'>
+                <div className='mentor-card-about'>
                     <img src={alex} id='person'/>
                     <h2 id='name'>Alex Jensen</h2>
                     <p id='role'>CTO</p>
@@ -43,7 +47,7 @@ export default function About() {
                     <img src={mentorMedia}/>
                 </div>
 
-                <div className='mentor-card'>
+                <div className='mentor-card-about'>
                     <img src={keira} id='person'/>
                     <h2 id='name'>Keira Battye</h2>
                     <p id='role'>Product Designer</p>
@@ -51,7 +55,7 @@ export default function About() {
                     <img src={mentorMedia}/>
                 </div>
 
-                <div className='mentor-card'>
+                <div className='mentor-card-about'>
                     <img src={dominic} id='person'/>
                     <h2 id='name'>Dominic Game</h2>
                     <p id='role'>3D Artist</p>
@@ -59,7 +63,7 @@ export default function About() {
                     <img src={mentorMedia}/>
                 </div>
 
-                <div className='mentor-card'>
+                <div className='mentor-card-about'>
                     <img src={james} id='person'/>
                     <h2 id='name'>James Vial</h2>
                     <p id='role'>Head of Front-End</p>

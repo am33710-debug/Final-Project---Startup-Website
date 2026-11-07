@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 
 import logo from '../../../assets/mentor-logo.png';
 
@@ -12,6 +12,7 @@ export default function Navbar() {
     // how we will implement this:
     // the nav-bar ul gets a classname open if menu is true, if not, it gets an empty(non-existent class)
     // that class will have none set to display, background, border (again, if it exists)
+    const navigate = useNavigate();
 
     return(
         <nav id='title-bar'>
@@ -33,7 +34,7 @@ export default function Navbar() {
 
             <div id='buttons'>
                 <Link to='/login' id='login'>Login</Link>
-                <button type='button' id='get-started'>→ Get Started</button> {/* Make this a <Link to='/register'> and adjust CSS for it */}
+                <button type='button' id='get-started' onClick={() => navigate('/register')}>→ Get Started</button>
             </div>
         </nav>
     )

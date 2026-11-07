@@ -137,3 +137,10 @@ app.listen(getSection("port"), () =>
 // Startup Name: StartupTest
 // Legal Name: LegalTest
 // Business Name: BusinessTest
+
+// NOTES for fixing/polishing: (main things, rest is polishing)
+// 1 - Search bar functionality
+// 2 - Sidebar functionality (close/open, animations...)
+
+// 3 - Maybe switch to a linear-gradient of the main color palette throughout the whole website?
+// 4 - Possibly add hovering effects on all pages's buttons/main things, like the Navbar...?

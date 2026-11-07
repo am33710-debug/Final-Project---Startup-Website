@@ -21,16 +21,21 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
-    gap: 5px;
+    align-items: stretch;
+    gap: 10px;
     margin-bottom: 50px;
 }
 
-.mentor-card {
+.mentor-card-about {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 20px;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    width: 300px;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 #name {

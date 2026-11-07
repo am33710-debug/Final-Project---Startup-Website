@@ -23,6 +23,9 @@ export default function ChatBox({ messages, handleSend, isLoading }) {
     return (
         <div className='chat-box'>
             <div className='chat-messages'>
+                <div className='ai-message'>
+                    Hello, i am Mentor Token's AI Assistant. How can i help you?
+                </div>
                 {messages.map((msg, index) => (
                     <div
                         key={index}
@@ -32,14 +35,20 @@ export default function ChatBox({ messages, handleSend, isLoading }) {
                     </div>
                 ))}
 
-                {isLoading && <div className='ai-message'>Loading...</div>}
+                {isLoading && 
+                    <div className='ai-message typing-indicator'>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                }
                 <div ref={bottomRef}/> {/* The ref points here, so the "bottom" is reached through this */}
             </div>
 
             <div className='chat-input-bar'>
                 <input
                     value={userMessage}
-                    placeholder='Enter your prompt: eg: "What is the best job for my skills?"'
+                    placeholder='Enter your prompt: "What is the best job for my skills?"'
                     onChange={(e) => setUserMessage(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && onSend()}
                 />

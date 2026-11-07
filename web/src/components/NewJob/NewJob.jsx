@@ -7,6 +7,7 @@ export default function NewJob({ company, onClose }) {
     const [jobTitle, setJobTitle] = useState('');
     const [jobDesc, setJobDesc] = useState('');
     const [jobSkills, setJobSkills] = useState([]);
+    const [isGenerating, setIsGenerating] = useState(false); // loading phase for AI-Generated Description
     
     const token = localStorage.getItem('token');
     if (!token || !company?._id) return;
@@ -28,6 +29,9 @@ export default function NewJob({ company, onClose }) {
     }
 
     const AIDesc = async () => {
+        if (isGenerating) return;
+        setIsGenerating(true);
+
         try {
             const res = await axios.post('/ai/chat/job-description', {
                 jobTitle: jobTitle,
@@ -41,6 +45,8 @@ export default function NewJob({ company, onClose }) {
                 console.log("Error generating description:", err)
         } catch (err) {
             console.log("Error fetching AI response:", err);
+        } finally {
+            setIsGenerating(false);
         }
     }
 
@@ -53,7 +59,7 @@ export default function NewJob({ company, onClose }) {
                     <button className='modal-x' onClick={onClose}>x</button>
                 </div>
 
-                <h3 className='modal-company'>Create a New Job Offer:</h3>
+                <h3 className='modal-company' id='new-modal-company'>Create a New Job Offer:</h3>
 
                 <label>Job Title:</label>
                 <input
@@ -65,8 +71,9 @@ export default function NewJob({ company, onClose }) {
                 <label>Description:</label>
                 <input
                     value={jobDesc}
-                    placeholder='eg: Making software'
+                    placeholder={isGenerating ? 'Generating description...' : 'eg: Making software'}
                     onChange={(e) => setJobDesc(e.target.value)}
+                    disabled={isGenerating}
                 />
 
                 <label>Skills Required:</label>
@@ -77,7 +84,16 @@ export default function NewJob({ company, onClose }) {
                 />
 
                 <button className='create-job-btn' onClick={createNewJob}>Create Job</button>
-                <button className='create-job-btn' onClick={AIDesc}>AI-Generated Description</button>
+                <button className='create-job-btn' onClick={AIDesc}>
+                    {isGenerating ? (
+                        <>
+                            <span className='btn-spinner'></span>
+                            Generating...
+                        </>
+                    ) : (
+                        'AI-Generated Description'
+                    )}
+                </button>
             </div>
         </div>
     )

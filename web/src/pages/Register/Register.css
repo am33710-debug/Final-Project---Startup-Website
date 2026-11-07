@@ -1,9 +1,17 @@
+#right-side img {
+    margin: 0 25px 6px;
+}
+
+#right-side h2 {
+    margin: 0 25px 6px;
+}
+
 #account-type { /* Toggle bar */
     display: flex;
     background-color: #F3F1FD;
     border-radius: 10px;
     padding: 5px;
-    margin: 16px 0 24px;
+    margin: 16px 100px 24px;
     width: 300px;
 }
 
@@ -94,7 +102,7 @@
     font-size: 14px;
     color: #8B8B9E;
     margin-top: 16px;
-    margin-left: 30px;
+    margin-left: 160px;
 }
 
 .already-have-account a {

@@ -55,7 +55,8 @@ body {
 .rocket-img {
     position: absolute;
     bottom: 20px;
-    right: -250px;
+    right: -180px;
+    width: 500px;
 }
 
 .left-footer {
@@ -87,30 +88,32 @@ body {
     justify-content: center;
     align-items: flex-start;
     padding: 50px 90px;
-    max-width: 450px;
+    max-width: 700px;
     margin: 0 auto;
 }
 
 .right-icon {
     width: 38px;
     margin-bottom: 22px;
+    margin: 0 25px 6px;
 }
 
 #right-side h2 {
     color: #2D2D3A;
     font-size: 21px;
     font-weight: 700;
-    margin: 0 0 6px;
+    margin: 0 25px 6px;
 }
 
 .right-subtitle {
     color: #9A9AA8;
     font-size: 13px;
-    margin: 0 0 28px;
+    margin: 0 25px 28px;
 }
 
 form {
     width: 100%;
+    padding: 20px;
 }
 
 fieldset {

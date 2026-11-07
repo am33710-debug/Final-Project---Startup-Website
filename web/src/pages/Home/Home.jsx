@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom';
+
 import laptop from '../../assets/laptop.png';
 
 import logos1 from '../../assets/logos1.png';
@@ -18,6 +20,7 @@ import './Home.css';
 // 1 - Footer needs to occupy the entire width of the page
 
 export default function Home() {
+    const navigate = useNavigate();
     return (
         <div>
             <div id='hero'>
@@ -29,8 +32,8 @@ export default function Home() {
                     <p>Welcome to Mentor Token, where we redefine the dynamics of start-up success</p>
 
                     <div id='hero-buttons'>
-                        <button type='button' className='btn-primary'>→ Get Started</button>
-                        <button type='button' className='btn-secondary'>Get in Touch</button>
+                        <button type='button' className='btn-primary' onClick={() => navigate('/register')}>→ Get Started</button>
+                        <button type='button' className='btn-secondary' onClick={() => navigate('/contact')}>Get in Touch</button>
                     </div>
                 </div>
 
