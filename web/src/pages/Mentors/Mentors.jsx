@@ -46,8 +46,3 @@ export default function Mentors() {
         </div>
     )
 }
-
-{/* Notes for fixing stuff:
-    2 - View Mentor button needs functionality to be done
-    3 - Jobs page needs to be made fully
-    */}

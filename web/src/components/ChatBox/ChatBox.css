@@ -41,6 +41,9 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+.ai-message-first {
+    animation: reveal-left-to-right 0.8s ease-out; /* call that function animation with properties */
+}
 
 .chat-input-bar {
     flex-shrink: 0;
@@ -117,5 +120,14 @@
     30% {
         transform: translateY(-5px);
         opacity: 1;
+    }
+}
+
+@keyframes reveal-left-to-right {
+    from {
+        clip-path: inset(0 100% 0 0); /* fully hidden: the right side is clipped by 100% */
+    }
+    to {
+        clip-path: inset(0 0 0 0); /* fully visible */
     }
 }

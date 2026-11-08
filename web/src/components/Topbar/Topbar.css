@@ -5,15 +5,76 @@
     margin-bottom: 32px;
 }
 
-#search-bar {
+/* Search bar wrapper and children */
+#search-wrapper {
+    position: relative; /* so the dropdown positions itself under the input */
     width: 100%;
     max-width: 340px;
+}
+
+#search-bar {
+    width: 100%;
+    box-sizing: border-box;
     padding: 12px 20px;
     border: none;
     border-radius: 999px;
     background-color: #ffffff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     outline: none;
+}
+
+#search-dropdown {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    padding: 6px 0;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.search-result {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.search-result:hover {
+    background-color: #f2f0ff;
+}
+
+.search-result img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.search-result-text {
+    min-width: 0; /* lets the text shrink so the ellipsis works */
+}
+
+.search-result-text p {
+    margin: 0;
+}
+
+.search-result-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d2f45;
+}
+
+.search-result-sub {
+    font-size: 12px;
+    color: #9a9db3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* long descriptions end with "..." */
 }
 
 #topbar-profile {

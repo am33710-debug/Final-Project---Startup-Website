@@ -46,12 +46,8 @@ const getAllMentors = async () => {
     return await User.find({ role: "mentor" }).select("-password");
 }
 
-const countMentors = async (since) => {
-    return await User.countDocuments({
-        role: "mentor",
-        // User has no createdAt, so use the timestamp built into every _id
-        _id: { $gte: mongoose.Types.ObjectId.createFromTime(Math.floor(since.getTime() / 1000)) }
-    });
+const countMentors = async () => {
+    return await User.countDocuments({ role: "mentor" });
 };
 
 const updateUser = async (_id, data) => {

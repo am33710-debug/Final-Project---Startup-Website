@@ -47,7 +47,8 @@
 
 .btn-secondary {
   background: none;
-  border: none;
+  border: 1px solid black;
+  border-radius: 6px;
   padding: 12px 24px;
   font-weight: 500;
   cursor: pointer;

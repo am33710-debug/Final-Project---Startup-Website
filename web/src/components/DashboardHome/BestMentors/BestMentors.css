@@ -19,6 +19,7 @@
     gap: 16px;
     padding: 14px 0;
     border-bottom: 1px solid #f0f0f5;
+    cursor: pointer;
 }
 
 .mentor-card:last-child {

@@ -47,7 +47,7 @@ export default function PendingJobs({ profileId }) {
             <h2>Pending Jobs</h2>
             <p>Jobs offered to you by a startup</p>
 
-            {offers.map(offer => (
+            {offers.length > 0 ? offers.map(offer => (
                 <div className='offer-card' key={offer._id}>
                     <span className='offer-title'>{offer.jobId?.title}</span>
 
@@ -61,7 +61,7 @@ export default function PendingJobs({ profileId }) {
                         </button>
                     </div>
                 </div>
-            ))}
+            )) : <p className='no-jobs'>No pending jobs yet</p>}
         </div>
     )
 }

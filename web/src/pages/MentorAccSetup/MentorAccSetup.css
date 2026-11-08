@@ -74,6 +74,8 @@
 
 #policy-part {
     font-size: 12px;
+    margin-left: 100px;
+    margin-bottom: 10px;
 }
 #policy {
     color: #4f46e5;

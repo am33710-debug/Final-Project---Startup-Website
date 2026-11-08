@@ -138,9 +138,16 @@ app.listen(getSection("port"), () =>
 // Legal Name: LegalTest
 // Business Name: BusinessTest
 
-// NOTES for fixing/polishing: (main things, rest is polishing)
-// 1 - Search bar functionality
-// 2 - Sidebar functionality (close/open, animations...)
+// Test Mentor2 account credentials:
+// Email: testdario@gmail.com
+// Password: ddario1!
+// Mentor Name: Dario Pavlovski
 
-// 3 - Maybe switch to a linear-gradient of the main color palette throughout the whole website?
-// 4 - Possibly add hovering effects on all pages's buttons/main things, like the Navbar...?
+// Test Startup2 account credentials:
+// Email: teststartup4@gmail.com
+// Password: startup4!
+// Startup Name: StartupTest4
+
+// NOTES for fixing/polishing: (main things, rest is polishing)
+// * - Sidebar functionality (close/open, animations...) - Not necessary? As there would be a lot of blank space + isn't suitable for such a website design as this is
+// * - Explore further Data&AI/Cloud solutions to add to this website - Caching, Load Balancer, Prevent SQL Injection, CI/CD, AI...

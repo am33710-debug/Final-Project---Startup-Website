@@ -9,7 +9,7 @@ const {
 
 const { getJobById, createJob, getJobsCount, getMonthlyJobCounts } = require("../pkg/jobs/job");
 const { findUserById, addJobToMentor, setAcceptedJobStatus, countMentors } = require("../pkg/users/user");
-const { findStartupByUserId, addJobToStartup } = require("../pkg/startups/startup");
+const { findStartupByUserId, addJobToStartup, findStartupById } = require("../pkg/startups/startup");
 
 
 const CreateApplication = async (req, res) => {
@@ -30,7 +30,7 @@ const CreateApplication = async (req, res) => {
         if (!mentor || mentor.role !== "mentor")
             return res.status(404).json({ message: "Mentor not found!" });
 
-        const startup = await findStartupByUserId(companyId);
+        const startup = await findStartupById(companyId);
         if (!startup)
             return res.status(404).json({ message: "Startup not found!" });
 
@@ -305,7 +305,7 @@ const GetStartupOverview = async (req, res) => {
         monthAgo.setMonth(monthAgo.getMonth() - 1); // sets the month inside a Date
 
         const [totalMentors, jobCounts] = await Promise.all([
-            countMentors(monthAgo),
+            countMentors(), // show all mentors in total
             getStartupJobCounts(req.params.id, monthAgo)
         ]); // wait for all to be finished before proceeding 
 

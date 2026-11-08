@@ -76,7 +76,7 @@ export default function AssignedJobs({ profileId, activeStatus, setActiveStatus,
 
             <div id='job-card-container'>
                 {visibleJobs.length === 0 && (
-                    <p className='no-jobs'>No jobs yet.</p>
+                    <p className='no-jobs'>No assigned jobs yet.</p>
                 )}
 
                 {visibleJobs.map(item => (

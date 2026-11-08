@@ -23,8 +23,8 @@ export default function ChatBox({ messages, handleSend, isLoading }) {
     return (
         <div className='chat-box'>
             <div className='chat-messages'>
-                <div className='ai-message'>
-                    Hello, i am Mentor Token's AI Assistant. How can i help you?
+                <div className='ai-message ai-message-first'>
+                    Hi, i am Mentor Token's AI Assistant. How can i help you?
                 </div>
                 {messages.map((msg, index) => (
                     <div

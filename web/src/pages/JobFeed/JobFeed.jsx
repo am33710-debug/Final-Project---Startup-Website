@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+import { useLocation } from 'react-router-dom';
 
 import JobList from '../../components/JobFeed/JobList/JobList';
 import ApplyModal from '../../components/JobFeed/ApplyModal/ApplyModal';
@@ -13,6 +14,7 @@ export default function JobFeed() {
     const [error, setError] = useState(false);
     const [selectedJob, setSelectedJob] = useState(null) // job shown in modal
     const [view, setView] = useState('grid'); // modal state
+    const location = useLocation(); // catch the state passed from Topbar search bar and open modal 
 
     // sort/filter/skills states
     const [sortBy, setSortBy] = useState('all'); // default value
@@ -32,6 +34,15 @@ export default function JobFeed() {
                 setError(true);
             });
     }, []);
+
+    useEffect(() => {
+        const openJob = location.state?.openJob;
+        if (openJob) {
+            setSelectedJob(openJob);
+            // clear the state so upon refreshing the modal doesn't reopen:
+            window.history.replaceState({}, document.title); 
+        }
+    }, [location.state]);
 
     if (error) return <div id='job-feed-message'>Couldn't load jobs</div>;
     if (!jobs) return <div id='job-feed-message'>Loading...</div>;
