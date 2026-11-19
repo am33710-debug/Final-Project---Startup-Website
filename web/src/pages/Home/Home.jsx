@@ -33,7 +33,7 @@ export default function Home() {
 
                     <div id='hero-buttons'>
                         <button type='button' className='btn-primary' onClick={() => navigate('/register')}>→ Get Started</button>
-                        <button type='button' className='btn-secondary' onClick={() => navigate('/contact')}>Get in Touch</button>
+                        <button type='button' className='btn-slide-in btn-secondary' onClick={() => navigate('/contact')}>Get in Touch</button>
                     </div>
                 </div>
 

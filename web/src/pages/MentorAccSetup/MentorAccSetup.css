@@ -34,20 +34,21 @@
 
 .avatar-circle {
     position: relative;
-    width: 90px;
-    height: 90px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    overflow: hidden;
+    /* overflow: hidden; */
 }
 
 .avatar-placeholder-img {
-    width: 36px;
-    height: 36px;
+    width: 80px;
+    height: 80px;
     object-fit: contain;
+    border-radius: 50%;
 }
 
 .avatar-preview-img {
@@ -58,13 +59,13 @@
 
 .avatar-badge-img {
     position: absolute;
-    bottom: -5px;
-    right: 10px;
-    width: 26px;
-    height: 26px;
+    bottom: -45px;
+    right: -10px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    background: #fff;
-    border: 2px solid #fff;
+    /* background: #fff;
+    border: 2px solid #fff; */
     box-sizing: content-box;
 }
 

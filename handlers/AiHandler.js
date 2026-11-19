@@ -2,7 +2,9 @@ const { chatWithAI } = require("../helpers/aiSystem");
 
 const { getMentorsForAI, getMentorForAI } = require("../pkg/users/user");
 
-const { getJobsForAI } = require("../pkg/jobs/job");
+const { getJobsForAI, getJobs } = require("../pkg/jobs/job");
+const { getAllStartups } = require("../pkg/startups/startup");
+const { GetStartups } = require("./AccountHandler");
 
 const handleChatRequest = async (req, res) => {
     try {
@@ -104,6 +106,9 @@ const handleChatJobs = async (req, res) => {
         // Retrieve - take data from DB
         const jobs = await getJobsForAI();
         const mentor = await getMentorForAI(req.auth._id);
+        // Startups and jobs to the AI can access them too and recommend startups for the Mentor to apply to:
+        const allJobs = await getJobs();
+        const startups = await getAllStartups();
 
         // Augment - give data to AI through a custom prompt we build for it
         const context = jobs.map(
@@ -114,9 +119,22 @@ const handleChatJobs = async (req, res) => {
             `
         );
 
+        const startupsContext = startups.map((s) => {
+            const startupJobs = allJobs.filter(
+                (j) => String(j.companyId) === String(s._id) // compare the Startup Document ID with companyId field in Jobs
+            );
+
+            return `
+            Startup: ${s.startupName}
+            Jobs: ${startupJobs.map((j) => `- ${j.title} (skills: ${j.skillsRequired})`).join("\n")}
+            `;
+        });
+        //console.log(startupsContext[0]);
+
         const systemMessage =
-            "You are a career assistant for MentorToken. Use the following information to answer the mentor's questions about open jobs. " +
-            "Answer in plain text without Markdown (no asterisks, no headings). Keep it short, max 5 sentences. " +
+            "You are a career assistant for MentorToken. Use the following information to answer the mentor's questions. " +
+            "If you're asked to recommend something, like a startup, compare the mentor's skills to the jobs and answer accordingly. " +
+            "Answer in plain text without Markdown (no asterisks, no headings). Keep it short, max 15 sentences. " +
             "If a list is needed, put each item on its own line starting with '- '. " +
             "Only use the data provided, and if the data doesn't contain the answer, say so.";
 
@@ -124,6 +142,7 @@ const handleChatJobs = async (req, res) => {
         ${systemMessage}\n
         Mentor Skills: ${mentor?.skills}\n
         Open Jobs: ${context.join("\n")}\n
+        Startups and their jobs: ${startupsContext.join("\n")}\n
         Question: ${prompt}
         `;
 

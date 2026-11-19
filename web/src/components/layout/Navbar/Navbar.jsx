@@ -34,7 +34,7 @@ export default function Navbar() {
 
             <div id='buttons'>
                 <Link to='/login' id='login'>Login</Link>
-                <button type='button' id='get-started' onClick={() => navigate('/register')}>→ Get Started</button>
+                <button type='button' id='get-started' className='btn-slide' onClick={() => navigate('/register')}>→ Get Started</button>
             </div>
         </nav>
     )

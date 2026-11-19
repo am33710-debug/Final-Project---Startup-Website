@@ -154,7 +154,7 @@ export default function StartupAccSetup() {
     
                     {error && <p id='err-message'>{error}</p>}
     
-                    <button type='submit' className='right-side-button'>Register</button>
+                    <button type='submit' className='btn-slide right-side-button'>Register</button>
     
                     <p id='policy-part'>
                         Before registering, please read our <span id='policy'>Privacy Policy</span>

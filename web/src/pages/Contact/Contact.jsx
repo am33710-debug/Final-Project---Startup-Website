@@ -21,7 +21,7 @@ export default function Contact() {
 
                 <textarea id='your-message' rows='5' cols='100' placeholder='Your message'/>
 
-                <button type='button' id='send-message'>SEND MESSAGE</button>
+                <button type='button' id='send-message' className='btn-slide'>SEND MESSAGE</button>
             </div>
         </div>
     )

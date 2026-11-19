@@ -30,6 +30,10 @@ const createJob = async (data) => {
     return await newJob.save();
 };
 
+const getJobs = async () => {
+    return await Job.find();
+}
+
 const getAllJobs = async (filter = {}) => {
     return await Job.find(filter)
         .populate("companyId", "startupName logo")
@@ -88,6 +92,8 @@ const getJobsForAI = async () => {
 }
 
 module.exports = {
-    createJob, getAllJobs, getJobById, updateJob, deleteJob,
+    createJob, getAllJobs, getJobById, updateJob, deleteJob, getJobs,
     getJobsCount, getMonthlyJobCounts, getJobsByCompanyId, getJobsForAI,
 };
+
+// NOTE: Startup Document ID is used in companyId for Jobs

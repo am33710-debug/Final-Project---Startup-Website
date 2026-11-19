@@ -36,13 +36,23 @@
 }
 
 .btn-primary {
-  background: #4f46e5;
+  /* background: #4f46e5; */
+  background-color: white;
+  background-image: linear-gradient(#4f46e5, #4f46e5);
+  background-repeat: no-repeat;
+  background-position: right;
+  background-size: 100% 100%;
   color: #fff;
   border: none;
   padding: 12px 24px;
   border-radius: 6px;
   font-weight: 500;
   cursor: pointer;
+  transition: background-size 0.4s ease, color 0.4s ease;
+}
+.btn-primary:hover {
+  background-size: 0% 100%;
+  color: #4f46e5;
 }
 
 .btn-secondary {
@@ -183,6 +193,38 @@
     max-width: 1000px;
     margin: 0 auto;
     padding: 0;
+}
+
+/* This is a shared class which is used for the right-side retracting of the main color when hovering
+on a button */
+.btn-slide {
+  background-color: white;
+  background-image: linear-gradient(#4f46e5, #4f46e5);
+  background-repeat: no-repeat;
+  background-position: right;
+  background-size: 100% 100%;
+  color: #fff;
+  border: 1px solid #4f46e5;
+  transition: background-size 0.4s ease, color 0.4s ease;
+}
+.btn-slide:hover {
+  background-size: 0% 100%;
+  color: #4f46e5;
+}
+
+.btn-slide-in {
+  background-color: white;
+  background-image: linear-gradient(#4f46e5, #4f46e5);
+  background-repeat: no-repeat;
+  background-position: right;
+  background-size: 0% 100%;
+  color: black;
+  border: 1px solid black;
+  transition: background-size 0.4s ease, color 0.4s ease;
+}
+.btn-slide-in:hover {
+  background-size: 100% 100%;
+  color: #fff;
 }
 
 

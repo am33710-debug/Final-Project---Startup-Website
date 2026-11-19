@@ -172,7 +172,7 @@ export default function Register() {
 
                     {error && <p id='err-message'>{error}</p>}
 
-                    <button type="submit" className="right-side-button">Continue</button>
+                    <button type="submit" className="btn-slide right-side-button">Continue</button>
                 </form>
 
                 <p className="already-have-account">Already have an account? <Link to='/login'>Login.</Link></p>

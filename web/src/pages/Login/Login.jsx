@@ -68,7 +68,7 @@ export default function Login() {
                 <p className="right-subtitle">Enter you email and pass to login.</p>
 
                 <form method='post' onSubmit={handleLogin}>
-                    <fieldset>
+                    <fieldset className={error ? 'input-error' : ''}>
                         <legend>Email</legend>
                         <input
                             type='email'
@@ -78,7 +78,7 @@ export default function Login() {
                         />
                     </fieldset>
 
-                    <fieldset>
+                    <fieldset className={error ? 'input-error' : ''}>
                         <legend>Password</legend>
                         <input
                             type='password'
@@ -91,14 +91,15 @@ export default function Login() {
                         Forgot Password
                     </p>
 
-                    { error && <p className="login-error">{error}</p>}
+                    { error && <p className="login-error">Wrong Email or Password!</p>}
 
                     { resetMessage && <p className="login-success">{resetMessage}</p>}
 
-                    <button type='submit' className="login-button">Log in</button>
+                    <button type='submit' className="btn-slide login-button">Log in</button>
                 </form>
 
                 <p className='register-text'>Don't have an account? <Link to='/register'><span className='register-link'>Register.</span></Link></p>
+                {/* <p className='register-text' onClick={() => navigate('/home')}>Return home</p> */}
             </div>
         </div>
     )

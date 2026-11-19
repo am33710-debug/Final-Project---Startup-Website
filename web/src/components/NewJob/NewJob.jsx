@@ -3,6 +3,8 @@ import axios from 'axios';
 
 import './NewJob.css';
 
+import closebtn from '../../assets/closebtn.png';
+
 export default function NewJob({ company, onClose }) {
     const [jobTitle, setJobTitle] = useState('');
     const [jobDesc, setJobDesc] = useState('');
@@ -56,7 +58,9 @@ export default function NewJob({ company, onClose }) {
                 <div className='modal-header'>
                     <img className='modal-logo' src={company?.logo}/>
                     <span className='modal-company'>{company?.startupName}</span>
-                    <button className='modal-x' onClick={onClose}>x</button>
+                    <button className='modal-x' onClick={onClose} aria-label='Close'>
+                        <img src={closebtn}/>
+                    </button>
                 </div>
 
                 <h3 className='modal-company' id='new-modal-company'>Create a New Job Offer:</h3>
