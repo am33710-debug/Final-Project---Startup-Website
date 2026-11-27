@@ -124,30 +124,3 @@ app.post("/ai/chat/job-description", generateAIDescription); // generate ai desc
 app.listen(getSection("port"), () => 
     console.log(`Server opened at port ${getSection("port")}`)
 );
-
-// Test Mentor account credentials:
-// Email: testmentor@gmail.com
-// Password: mentor2!
-// Mentor Name: Mentor Mentoski
-// Startup Name: TestStartup22
-
-// Test Startup account credentials:
-// Email: teststartup@gmail.com
-// Password: startup2!
-// Startup Name: StartupTest
-// Legal Name: LegalTest
-// Business Name: BusinessTest
-
-// Test Mentor2 account credentials:
-// Email: testdario@gmail.com
-// Password: ddario1!
-// Mentor Name: Dario Pavlovski
-
-// Test Startup2 account credentials:
-// Email: teststartup4@gmail.com
-// Password: startup4!
-// Startup Name: StartupTest4
-
-// NOTES for fixing/polishing: (main things, rest is polishing)
-// * - Sidebar functionality (close/open, animations...) - Not necessary? As there would be a lot of blank space + isn't suitable for such a website design as this is
-// * - Explore further Data&AI/Cloud solutions to add to this website - Caching, Load Balancer, Prevent SQL Injection, CI/CD, AI...

@@ -37,11 +37,21 @@
 }
 
 #login {
-  background: none;
+  background: linear-gradient(#e5e7eb, #e5e7eb) no-repeat right center / 0% 100%;
   text-decoration: none;
   color: #333;
   margin-top: 5px;
   margin-right: 5px;
+
+  /* for hover effect */
+  padding: 8px 20px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background-size 0.3s ease, border-color 0.3s ease;
+}
+#login:hover {
+  background-size: 100% 100%;
+  border-color: #4f46e5;
 }
 
 #get-started {
