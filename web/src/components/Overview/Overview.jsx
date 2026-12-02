@@ -27,7 +27,7 @@ export default function Overview({ activeFilter, setActiveFilter, role, profileI
 
     // var that holds the values taken from /stats/overview, then displayed with a map function
     const stats = [
-        { key: 'total', label: 'All Jobs', value: overview.totalJobs },
+        { key: 'total', label: 'All Available Jobs', value: overview.totalJobs },
         { key: 'assigned', label: 'Total Assigned Jobs', value: overview.assigned },
         { key: 'applied', label: 'Jobs That You Have Applied', value: overview.applied },
         { key: 'finished', label: 'Finished Jobs', value: overview.finished }

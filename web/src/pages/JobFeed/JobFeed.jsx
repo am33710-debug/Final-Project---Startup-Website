@@ -35,6 +35,7 @@ export default function JobFeed() {
             });
     }, []);
 
+    // This useEffect constantly checks if a state is being passed down do this page, and if so, catches it
     useEffect(() => {
         const openJob = location.state?.openJob;
         if (openJob) {
