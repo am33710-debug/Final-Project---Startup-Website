@@ -22,7 +22,7 @@ export default function Sidebar() {
     }
 
     return(
-        <div>
+        <>
             <div id='sidebar'>
                 <div id='mentor-token'>
                     <img src={mentorLogo}/>
@@ -72,6 +72,6 @@ export default function Sidebar() {
                     <p>Logout</p>
                 </div>
             </div>
-        </div>
+        </>
     )
 }

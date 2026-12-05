@@ -65,7 +65,11 @@ const GetMentorOffers = async (req, res) => {
 
 const GetMentorApplied = async (req, res) => {
     try {
-        const applied = await getMentorApplications(req.params.id, "mentorToCompany");
+        const applied = await getMentorApplications(
+            req.params.id,
+            "mentorToCompany",
+            { $in: ["pending", "rejected"] }
+            );
         return res.status(200).json(applied);
     } catch (err) {
         console.log("Error: ", err);

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode'
 
@@ -6,6 +7,8 @@ import './ApplyModal.css';
 import closebtn from '../../../assets/closebtn.png';
 
 export default function ApplyModal({ job, onClose, setSelectedJob }) {
+    const [error, setError] = useState('');
+
     const company = job.companyId;
 
     const handleApply = async () => {
@@ -28,8 +31,8 @@ export default function ApplyModal({ job, onClose, setSelectedJob }) {
             })
             .catch(err => {
                 console.log("Error while applying:", err);
-                alert('Could not apply, please try again');
-                setSelectedJob(null);
+                setError(err.response?.data?.message || "Couldn't apply, please try again");
+                // setSelectedJob(null); // removed so the error message can be shown and the user can exit himself
             });
     }
 
@@ -49,6 +52,7 @@ export default function ApplyModal({ job, onClose, setSelectedJob }) {
 
                 <div className='modal-actions'>
                     <button className='apply-btn' onClick={handleApply}>Apply</button>
+                    {error && <p className='apply-error'>{error}</p>}
                 </div>
             </div>
         </div>

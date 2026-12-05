@@ -24,7 +24,7 @@ const applicationSchema = mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ["pending", "accepted", "assigned", "rejected"], // 1.3 says "accepted", 2.2 says "assigned"
+        enum: ["pending", "accepted", "assigned", "rejected"],
         default: "pending"
     },
     acceptedStatus: {
@@ -83,6 +83,15 @@ const deleteApplication = async (_id) => {
 const findApplicationById = async (_id) => {
     return await Application.findById(_id);
 };
+
+const findActiveMentorApplication = async (mentorId, jobId) => {
+    return await Application.findOne({
+        mentorId,
+        jobId,
+        applicationType: "mentorToCompany",
+        status: { $in: ["pending", "accepted"] }
+    });
+}
 
 
 // For Quick Overview: (mentor side)
@@ -227,5 +236,5 @@ const getBestMentors = async (limit = 3) => {
 module.exports = {
     createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
     getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMentorApplications, getMonthlyFinishedStats,
-    getStartupJobs, getBestMentors, getStartupJobCounts,
+    getStartupJobs, getBestMentors, getStartupJobCounts, findActiveMentorApplication,
 };

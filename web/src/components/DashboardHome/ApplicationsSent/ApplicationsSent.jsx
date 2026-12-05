@@ -29,12 +29,16 @@ export default function ApplicationsSent({ profileId }) {
             <h2>Applications Sent</h2>
             <p>Jobs you have applied to</p>
 
-            {applications.length > 0 ? applications.map(application => (
-                <div className='application-card' key={application._id}>
-                    <span className='application-title'>{application.jobId?.title}</span>
-                    <span className='application-status'></span>
+            {applications.length > 0 ? (
+                <div className='applications-list'>
+                    {applications.map(application => (
+                        <div className='application-card' key={application._id}>
+                            <span className='application-title'>{application.jobId?.title}</span>
+                            <span className={`application-status ${application.status}`}></span>
+                        </div>
+                    ))}
                 </div>
-            )) : <p className='no-jobs'>No applications yet</p>}
+            ) : <p className='no-jobs'>No applications yet</p>}
         </div>
     )
 }

@@ -73,7 +73,7 @@ app.delete("/jobs/:id", DeleteJob);
 app.post("/applications", CreateApplication);
 app.get("/applications", GetApplications);
 app.get("/applications/:id", GetApplication);
-app.patch("/applications/:id", UpdateApplication);
+// app.patch("/applications/:id", UpdateApplication); // Generic Update (PATCH) route
 app.delete("/applications/:id", DeleteApplication);
 
 app.patch("/applications/:id/accept", AcceptApplication); // Accept/Reject Mentor Application to Company (Company/Startup Decision)

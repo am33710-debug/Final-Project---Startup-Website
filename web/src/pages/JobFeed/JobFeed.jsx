@@ -89,7 +89,7 @@ export default function JobFeed() {
             <div id='options'>
                 <div className='left-side-options'>
                     <div id='sort' className='option-select'>
-                        <label>Sort By: </label>
+                        <label>Sort By: </label> {/* This is sorting */}
 
                         <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
                             <option value='Company'>Company</option>
@@ -98,7 +98,7 @@ export default function JobFeed() {
                     </div>
 
                     <div id='category' className='option-select'>
-                        <label>Skills Required: </label>
+                        <label>Skills Required: </label> {/* This is filtering */}
 
                         <select value={skill} onChange={(e) => setSkill(e.target.value)}>
                             <option value='all'>All</option>
@@ -111,7 +111,7 @@ export default function JobFeed() {
 
                 <div className='right-side-options'>
                     <div id='filter' className='option-select'>
-                        <label>Filter By: </label>
+                        <label>Filter By: </label> {/* This is sorting too */}
 
                         <select value={filterBy} onChange={(e) => setFilterBy(e.target.value)}>
                             <option value='Newest'>Newest</option>

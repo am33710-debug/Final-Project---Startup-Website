@@ -15,6 +15,11 @@
     color: #6b6b80;
 }
 
+.applications-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
 .application-card {
     display: flex;
     justify-content: space-between;
@@ -37,4 +42,7 @@
     height: 15px;
     border: 1.5px solid #c4c4d4;
     border-radius: 50%;
+}
+.application-status.rejected {
+    background-color: #e74c3c;
 }

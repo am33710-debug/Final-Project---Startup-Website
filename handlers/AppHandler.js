@@ -4,7 +4,7 @@ const { applicationCreate } = require("../pkg/applications/validation");
 const {
     createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
     getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMonthlyFinishedStats,
-    getStartupJobCounts,
+    getStartupJobCounts, findActiveMentorApplication,
 } = require("../pkg/applications/application");
 
 const { getJobById, createJob, getJobsCount, getMonthlyJobCounts } = require("../pkg/jobs/job");
@@ -33,6 +33,18 @@ const CreateApplication = async (req, res) => {
         const startup = await findStartupById(companyId);
         if (!startup)
             return res.status(404).json({ message: "Startup not found!" });
+
+        // check if mentor already applied once
+        const alreadyApplied = await findActiveMentorApplication(mentorId, jobId);
+        if (alreadyApplied)
+            return res.status(400).json({ message: "You've already applied for this job!" });
+
+        // check if mentor already has the job
+        const alreadyHasJob = mentor.acceptedJobs.some(
+            item => String(item.job) === String(jobId)
+        );
+        if (alreadyHasJob)
+            return res.status(400).json({ message: "You already have this job!" });
 
         const appData = { ...req.body, companyId: startup._id };
         if (appData.applicationType === "mentorToCompany")

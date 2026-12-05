@@ -100,11 +100,16 @@
 .modal-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 30px;
     margin-top: 20px;
 }
 
 .modal-actions .apply-btn {
     padding: 12px 25px;
     font-size: 11px;
+}
+
+.apply-error {
+    font-size: 14px;
+    color: red;
 }
