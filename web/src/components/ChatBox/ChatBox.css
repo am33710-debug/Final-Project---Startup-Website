@@ -17,6 +17,8 @@
     flex-direction: column;
     gap: 15px;
     padding: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: #6b6b80 #fff;
 }
 
 .user-message {

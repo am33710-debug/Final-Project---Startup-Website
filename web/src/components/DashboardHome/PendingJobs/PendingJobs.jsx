@@ -48,17 +48,19 @@ export default function PendingJobs({ profileId }) {
             <p>Jobs offered to you by a startup</p>
 
             {offers.length > 0 ? offers.map(offer => (
-                <div className='offer-card' key={offer._id}>
-                    <span className='offer-title'>{offer.jobId?.title}</span>
+                <div id='applications-list'> {/* Reused from ApplicationsSent (the CSS) */}
+                    <div className='offer-card' key={offer._id}>
+                        <span className='offer-title'>{offer.jobId?.title}</span>
 
-                    <div className='offer-buttons'>
-                        <button className='accept-btn' onClick={() => respondToOffer(offer._id, 'accept')}>
-                            Accept
-                        </button>
+                        <div className='offer-buttons'>
+                            <button className='accept-btn' onClick={() => respondToOffer(offer._id, 'accept')}>
+                                Accept
+                            </button>
 
-                        <button className='reject-btn' onClick={() => respondToOffer(offer._id, 'reject')}>
-                            Reject
-                        </button>
+                            <button className='reject-btn' onClick={() => respondToOffer(offer._id, 'reject')}>
+                                Reject
+                            </button>
+                        </div>
                     </div>
                 </div>
             )) : <p className='no-jobs'>No pending jobs yet</p>}

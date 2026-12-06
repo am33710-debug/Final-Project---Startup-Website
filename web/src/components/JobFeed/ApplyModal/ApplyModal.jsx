@@ -6,7 +6,7 @@ import './ApplyModal.css';
 
 import closebtn from '../../../assets/closebtn.png';
 
-export default function ApplyModal({ job, onClose, setSelectedJob }) {
+export default function ApplyModal({ job, onClose, setSelectedJob, onApplied }) {
     const [error, setError] = useState('');
 
     const company = job.companyId;
@@ -26,8 +26,7 @@ export default function ApplyModal({ job, onClose, setSelectedJob }) {
             headers: { Authorization: `Bearer ${token}` }
         })
             .then(() => {
-                alert('Application sent!');
-                setSelectedJob(null);
+                onApplied();
             })
             .catch(err => {
                 console.log("Error while applying:", err);

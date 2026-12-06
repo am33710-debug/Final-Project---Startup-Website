@@ -18,6 +18,8 @@
 .applications-list {
     max-height: 300px;
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #6b6b80 #fff;
 }
 
 .application-card {

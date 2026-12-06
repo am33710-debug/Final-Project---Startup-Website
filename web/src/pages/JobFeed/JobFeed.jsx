@@ -15,6 +15,7 @@ export default function JobFeed() {
     const [selectedJob, setSelectedJob] = useState(null) // job shown in modal
     const [view, setView] = useState('grid'); // modal state
     const location = useLocation(); // catch the state passed from Topbar search bar and open modal 
+    const [applied, setApplied] = useState(false); // state to display a message when a user applies
 
     // sort/filter/skills states
     const [sortBy, setSortBy] = useState('all'); // default value
@@ -28,7 +29,10 @@ export default function JobFeed() {
         axios.get('/jobs?status=Open', {
             headers: { Authorization: `Bearer ${token}` }
         })
-            .then(res => setJobs(Array.isArray(res.data) ? res.data : [])) // if res.data is an array use it, otherwise use an empty one
+            .then(res => {
+                //console.log([...new Set(res.data.flatMap(job => job.skillsRequired ?? []))]); // see jobs's skills
+                setJobs(Array.isArray(res.data) ? res.data : [])
+            }) // if res.data is an array use it, otherwise use an empty one
             .catch(err => {
                 console.log("Error fetching jobs:", err);
                 setError(true);
@@ -45,6 +49,13 @@ export default function JobFeed() {
         }
     }, [location.state]);
 
+    // This useEffect is for applied to dissapear after 3 seconds
+    useEffect(() => {
+        if (!applied) return;
+        const timer = setTimeout(() => setApplied(false), 3000);
+        return () => clearTimeout(timer);
+    });
+
     if (error) return <div id='job-feed-message'>Couldn't load jobs</div>;
     if (!jobs) return <div id='job-feed-message'>Loading...</div>;
 
@@ -55,7 +66,9 @@ export default function JobFeed() {
 
         // Skills Required
         if (skill !== 'all') {
-            result = result.filter(job => job.skillsRequired?.includes(skill));
+            result = result.filter(job =>
+                job.skillsRequired?.some(s => normalizeSkill(s).includes(normalizeSkill(skill)))
+            );
         }
 
         // Filter By (date)
@@ -74,6 +87,9 @@ export default function JobFeed() {
 
         return result;
     }
+
+    // "NodeJS", "nodejs", "Node.js", "node js" all become "nodejs" - no mismatches in filter/sort
+    const normalizeSkill = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
     const visibleJobs = getVisibleJobs();
 
@@ -104,7 +120,7 @@ export default function JobFeed() {
                             <option value='all'>All</option>
                             <option value='NodeJS'>NodeJS</option>
                             <option value='React'>React</option>
-                            <option value='Finance'>Finance</option>
+                            <option value='MERN'>MERN</option>
                         </select>
                     </div>
                 </div>
@@ -134,8 +150,16 @@ export default function JobFeed() {
                 job={selectedJob} 
                 onClose={() => setSelectedJob(null)} 
                 setSelectedJob={setSelectedJob}
+                onApplied={() => {
+                    setApplied(true);
+                    setSelectedJob(null);
+                }}
                 />
             )}
+
+            {applied && 
+                <div id='successful-apply'>You've successfully applied for this job!</div>
+            }
         </div>
     )
 }
