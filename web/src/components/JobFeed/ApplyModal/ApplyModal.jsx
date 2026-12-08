@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode'
 
@@ -34,6 +34,13 @@ export default function ApplyModal({ job, onClose, setSelectedJob, onApplied }) 
                 // setSelectedJob(null); // removed so the error message can be shown and the user can exit himself
             });
     }
+
+    // This useEffect is for applied to dissapear after 3 seconds
+    useEffect(() => {
+        if (!error) return;
+        const timer = setTimeout(() => setError(''), 4000);
+        return () => clearTimeout(timer);
+    }, [error]);
 
     return(
         <div className='modal'>

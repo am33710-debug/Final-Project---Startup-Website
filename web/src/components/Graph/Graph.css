@@ -10,3 +10,9 @@
     font-size: 16px;
     color: #4a4a68;
 }
+
+.no-jobs {
+    margin-left: -15px;
+    margin-top: -15px;
+    font-size: 12px;
+}

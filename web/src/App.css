@@ -6,3 +6,5 @@ html, body {
 * {
     box-sizing: border-box;
 }
+
+/* :root { color-scheme: light dark; } */ /* Tells the browser the website supports dark mode too -> causes components to randomly change color*/

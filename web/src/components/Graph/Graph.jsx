@@ -50,6 +50,7 @@ export default function Graph({ activeFilter, role, profileId }) { // activeFilt
     return (
         <div id="graph-card">
             <h2>Performance</h2>
+            <p className='no-jobs'>Finished Jobs per month</p>
             {loading ? (
                 <p>Loading chart...</p>
             ) : data.length === 0 ? (

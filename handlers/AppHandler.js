@@ -311,10 +311,12 @@ const getStartupMonthlyStats = async (req, res) => {
     }
 }
 
+// this function shows the startup's overview for jobs per mentor PER MONTH
+// so that's why sometimes you see 0 in the Quick Overview, it's not a bug. But check the graphs for this
 const GetStartupOverview = async (req, res) => {
     try {
         const monthAgo = new Date();
-        monthAgo.setMonth(monthAgo.getMonth() - 1); // sets the month inside a Date
+        monthAgo.setMonth(monthAgo.getMonth() - 1); // set the months in a year
 
         const [totalMentors, jobCounts] = await Promise.all([
             countMentors(), // show all mentors in total

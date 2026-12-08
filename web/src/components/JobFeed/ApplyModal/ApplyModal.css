@@ -112,4 +112,15 @@
 .apply-error {
     font-size: 14px;
     color: red;
+    opacity: 1;
+    animation: smoothFadeOut 1.5s ease-in 1s forwards;
+}
+
+@keyframes smoothFadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
 }

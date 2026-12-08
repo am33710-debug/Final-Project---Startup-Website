@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 import './NewJob.css';
@@ -10,6 +10,7 @@ export default function NewJob({ company, onClose }) {
     const [jobDesc, setJobDesc] = useState('');
     const [jobSkills, setJobSkills] = useState([]);
     const [isGenerating, setIsGenerating] = useState(false); // loading phase for AI-Generated Description
+    const [error, setError] = useState(false); // give error when user clicks AI-Generated Description button without filling Job Title/Skills fields
     
     const token = localStorage.getItem('token');
     if (!token || !company?._id) return;
@@ -34,6 +35,12 @@ export default function NewJob({ company, onClose }) {
         if (isGenerating) return;
         setIsGenerating(true);
 
+        if (!jobTitle.trim() || !jobSkills.trim()) {
+            setError(true);
+            setIsGenerating(false);
+            return;
+        }
+
         try {
             const res = await axios.post('/ai/chat/job-description', {
                 jobTitle: jobTitle,
@@ -51,6 +58,13 @@ export default function NewJob({ company, onClose }) {
             setIsGenerating(false);
         }
     }
+
+    // This is for error fading out smoothly
+    useEffect(() => {
+        if (!error) return;
+        const timer = setTimeout(() => setError(''), 4000);
+        return () => clearTimeout(timer);
+    }, [error])
 
     return (
         <div className='modal'>
@@ -98,6 +112,8 @@ export default function NewJob({ company, onClose }) {
                         'AI-Generated Description'
                     )}
                 </button>
+
+                {error && <p className='apply-error'>Please add the Title and the Skills for the Job</p>}
             </div>
         </div>
     )

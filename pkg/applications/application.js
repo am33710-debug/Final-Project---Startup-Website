@@ -24,12 +24,13 @@ const applicationSchema = mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ["pending", "accepted", "assigned", "rejected"],
+        enum: ["pending", "accepted", "assigned", "rejected"], // assigned should be removed from here? (belongs in acceptedStatus -> assigned = in progress)
         default: "pending"
     },
     acceptedStatus: {
         type: String,
-        enum: ["done", "rejected", "in progress"]
+        enum: ["done", "rejected", "in progress"],
+        default: "in progress"
     },
     appliedAt: {
         type: Date
@@ -191,11 +192,17 @@ const getMonthlyFinishedStats = async (companyId) => {
 
 const getStartupJobCounts = async (companyId, since) => {
     const [assignedJobs, finishedJobs] = await Promise.all([
-        Application.countDocuments({ companyId, status: "assigned" }),
+        Application.countDocuments({ 
+            companyId,
+            status: { $in: ["accepted", "assigned"] },
+            acceptedStatus: { $ne: "done" },
+            assignedAt: { $gte: since }
+        }),
         Application.countDocuments({
             companyId,
-            acceptedStatus: "done",
-            finishedAt: { $gte: since }
+            status: { $in: ["accepted", "assigned"] },
+            acceptedStatus: "done", 
+            finishedAt: { $gte: since } 
         })
     ]);
 

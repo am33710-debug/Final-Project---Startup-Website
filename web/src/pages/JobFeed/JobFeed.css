@@ -87,4 +87,15 @@
     box-shadow: 0 2px 8px rgba(30, 30, 80, 0.12);
     font-size: 14px;
     white-space: nowrap;
+
+    opacity: 1;
+    animation: smoothFadeOut 1.5s ease-in 1s forwards;
+}
+@keyframes smoothFadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
 }
