@@ -133,6 +133,7 @@ const getStartupJobs = async (companyId) => {
     });
 }
 
+// Global variable for the Graph to display per month
 const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 const getMonthlyApplicationStats = async (mentorId, type) => {
@@ -149,13 +150,29 @@ const getMonthlyApplicationStats = async (mentorId, type) => {
     const query = {
         mentorId: new mongoose.Types.ObjectId(mentorId) // mentorId is a string -> convert to Mongo ObjectId
     };
-    query[typeField] = { $exists: true, $ne: null }; // must exist, cannot be null
+    
+    // This is for a year change, the jobs done in 2026 won't be displayed in 2027, also there are checks
+    // for if the type exists and is it null
+    const year = new Date().getUTCFullYear();
+    query[typeField] = {
+        $gte: new Date(Date.UTC(year, 0, 1)),
+        $lt: new Date(Date.UTC(year + 1, 0, 1))
+    };
 
     // depending on the type, in the query object add that specific filter 
     // to filter in the DB for
-    if (type === "assigned") query.status = { $in: ["accepted", "assigned"] };
-    if (type === "applied") query.applicationType = "mentorToCompany";
-    if (type === "finished") query.acceptedStatus = "done";
+    if (type === "assigned") {
+        query.status = { $in: ["accepted", "assigned"] }
+        query.acceptedStatus = { $ne: "done" }
+    }
+    if (type === "applied") {
+        query.status = "pending";
+        query.applicationType = "mentorToCompany";
+    }
+    if (type === "finished") {
+        query.status = { $in: ["accepted", "assigned"] }
+        query.acceptedStatus = "done";
+    }
 
     const results = await Application.aggregate([
         { $match: query }, // filter through the query we made previously

@@ -72,6 +72,12 @@
     cursor: pointer;
     color: #6c63ff;
 }
+#card-formation-option img {
+    transition: transform 0.3s ease;
+}
+#card-formation-option:hover img {
+    transform: scale(1.2);
+}
 
 #successful-apply {
     position: fixed;

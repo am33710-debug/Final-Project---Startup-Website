@@ -59,7 +59,7 @@ const getJobsCount = async () => {
     return await Job.countDocuments();
 };
 
-const getMonthlyJobCounts = async () => {
+const getMonthlyJobCounts = async () => { // Quick Overview: All Available Jobs (per month, status doesn't matter)
     const results = await Job.aggregate([
         {
             $group: {

@@ -73,7 +73,7 @@ app.delete("/jobs/:id", DeleteJob);
 app.post("/applications", CreateApplication);
 app.get("/applications", GetApplications);
 app.get("/applications/:id", GetApplication);
-// app.patch("/applications/:id", UpdateApplication); // Generic Update (PATCH) route
+// app.patch("/applications/:id", UpdateApplication); // Generic Update (PATCH) route -> don't use outside of testing 
 app.delete("/applications/:id", DeleteApplication);
 
 app.patch("/applications/:id/accept", AcceptApplication); // Accept/Reject Mentor Application to Company (Company/Startup Decision)
@@ -81,7 +81,7 @@ app.patch("/applications/:id/reject", RejectApplication);
 
 app.patch("/applications/:id/finish", FinishApplication); // Mark a job as done
 
-app.post("/applications/:id/offer", CreateOffer); // CompanyToMentor
+app.post("/applications/:id/offer", CreateOffer); // CompanyToMentor offering of a job
 
 // Quick Overview for Applications (mentor-side)
 app.get("/applications/stats/overview", GetApplicationOverview);

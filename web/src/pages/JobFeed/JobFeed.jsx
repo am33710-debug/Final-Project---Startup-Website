@@ -29,10 +29,7 @@ export default function JobFeed() {
         axios.get('/jobs?status=Open', {
             headers: { Authorization: `Bearer ${token}` }
         })
-            .then(res => {
-                //console.log([...new Set(res.data.flatMap(job => job.skillsRequired ?? []))]); // see jobs's skills
-                setJobs(Array.isArray(res.data) ? res.data : [])
-            }) // if res.data is an array use it, otherwise use an empty one
+            .then(res => setJobs(Array.isArray(res.data) ? res.data : [])) // if res.data is an array use it, otherwise use an empty one
             .catch(err => {
                 console.log("Error fetching jobs:", err);
                 setError(true);
@@ -81,8 +78,8 @@ export default function JobFeed() {
         // Sort By
         if (sortBy === 'Company') {
             result.sort((a, b) => a.companyId.startupName.localeCompare(b.companyId.startupName));
-        } else if (sortBy === 'Popular') { // won't work as we haven't defined what means by Popular
-            result.sort((a, b) => b.applicationsCount - a.applicationsCount);
+        } else if (sortBy === 'Title') { // Title (A-Z)
+            result.sort((a, b) => a.title.localeCompare(b.title));
         }
 
         return result;
@@ -94,8 +91,13 @@ export default function JobFeed() {
     const visibleJobs = getVisibleJobs();
 
     // Function that changes the formation type (of the JobCards)
-    const handleFormation = () => {
+    const handleFormation = (e) => {
         setView(prev => (prev === 'grid' ? 'list' : 'grid'));
+
+        e.currentTarget.querySelector('img').animate(
+            [{ rotate: '0deg' }, { rotate: '360deg' }],
+            { duration: 500, easing: 'ease' }
+        );
     }
 
     return (
@@ -108,8 +110,9 @@ export default function JobFeed() {
                         <label>Sort By: </label> {/* This is sorting */}
 
                         <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                            <option value='all'>Default</option>
                             <option value='Company'>Company</option>
-                            <option value='Popular'>Popular</option>
+                            <option value='Title'>Title (A-Z)</option>
                         </select>
                     </div>
 
@@ -130,6 +133,7 @@ export default function JobFeed() {
                         <label>Filter By: </label> {/* This is sorting too */}
 
                         <select value={filterBy} onChange={(e) => setFilterBy(e.target.value)}>
+                            <option value='all'>Default</option>
                             <option value='Newest'>Newest</option>
                             <option value='Oldest'>Oldest</option>
                         </select>

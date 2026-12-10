@@ -286,10 +286,10 @@ const getMonthlyStats = async (req, res) => {
         let data;
         if (req.auth.role === 'startup') 
             data = await getMonthlyFinishedStats(req.auth._id); // _id = startup ID
-        else if (type === 'total')
+        else if (type === 'total') // these 2 are for mentors
             data = await getMonthlyJobCounts();
         else {
-            data = await getMonthlyApplicationStats(req.auth.id_id, type);
+            data = await getMonthlyApplicationStats(req.auth._id, type);
             if (!data)
                 return res.status(400).json({ message: "Invalid type. Use  total/assigned/finished" })
         }
