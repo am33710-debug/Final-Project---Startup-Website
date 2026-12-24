@@ -13,6 +13,17 @@
     color: #6b6b80;
 }
 
+#info-p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 0;
+}
+#info-p img {
+    width: 15px;
+    height: 15px;
+}
+
 /* Tabs */
 #filter-bar {
     display: flex;
@@ -76,6 +87,10 @@
 }
 
 /* Status pills */
+.status-wrapper {
+    position: relative;
+}
+
 .status-badge {
     min-width: 80px;
     padding: 8px 12px;
@@ -83,6 +98,7 @@
     font-size: 10px;
     font-weight: 600;
     text-align: center;
+    cursor: pointer;
 }
 
 .status-badge.done {
@@ -98,4 +114,23 @@
 .status-badge.in_progress {
     background: #e6e6fb;
     color: #5b5bd6;
+}
+
+#status-dropdown {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    white-space: nowrap;
+    background: #fff;
+    color: #4c9a5a;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+#status-dropdown p {
+    margin: 0;
+    padding: 15px;
+    font-size: 12px;
+    cursor: pointer;
 }

@@ -4,7 +4,7 @@ const { applicationCreate } = require("../pkg/applications/validation");
 const {
     createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
     getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMonthlyFinishedStats,
-    getStartupJobCounts, findActiveMentorApplication,
+    getStartupJobCounts, findActiveMentorApplication, findApplicationByMentorAndJob, Application, 
 } = require("../pkg/applications/application");
 
 const { getJobById, createJob, getJobsCount, getMonthlyJobCounts } = require("../pkg/jobs/job");
@@ -228,15 +228,13 @@ const CreateOffer = async (req, res) => {
 
 const FinishApplication = async (req, res) => { // Mark job as done
     try {
-        const application = await findApplicationById(req.params.id);
-        if (!application)
-            return res.status(404).json({ message: "Application not found!" });
-
         if (req.auth.role !== "mentor")
             return res.status(403).json({ message: "Only a mentor can mark a job as done!" });
 
-        if (String(application.mentorId) !== String(req.auth._id))
-            return res.status(403).json({ message: "This job isn't assigned to you!" });
+        const application = await findApplicationByMentorAndJob(req.auth._id, req.params.id);
+
+        if (!application)
+            return res.status(404).json({ message: "Application not found!" });
 
         if (!["accepted", "assigned"].includes(application.status))
             return res.status(400).json({ message: "Application isn't assigned" });

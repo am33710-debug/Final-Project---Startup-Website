@@ -3,6 +3,8 @@ import axios from 'axios';
 
 import './AssignedJobs.css';
 
+import infoIcon from '../../../assets/icons/info-icon.png';
+
 const tabs = [
     { label: 'All', value: 'all' },
     { label: 'Done', value: 'done' },
@@ -19,6 +21,7 @@ const label_status = {
 export default function AssignedJobs({ profileId, activeStatus, setActiveStatus, role }) {
     const [jobs, setJobs] = useState(null); // holds the jobs (either for mentor or startup)
     const [error, setError] = useState(false);
+    const [openDropdownId, setOpenDropdownId] = useState(null); // state for dropdown menu (null so we can use the job's ID)
 
     useEffect(() => {
         const token = localStorage.getItem('token');
@@ -52,6 +55,29 @@ export default function AssignedJobs({ profileId, activeStatus, setActiveStatus,
     if (error) return <div id='assigned-jobs-message'>Couldn't load jobs</div>;
     if (!jobs) return <div id='assigned-jobs-message'>Loading...</div>;
 
+    // Functions for mark job as done functionality 
+    const handleButtonClick = (id) => {
+        setOpenDropdownId(prev => (prev === id ? null : id));
+    }
+
+    const handleMarkAsDone = (jobId, entryId) => {
+        const token = localStorage.getItem('token');
+        if (!token || !jobId || role !== 'mentor') return;
+
+        axios.patch(`/applications/${jobId}/finish`, {}, {
+            headers: { Authorization: `Bearer ${token}` }
+        })
+            .then(() => {
+                setJobs(prev => prev.map(item => 
+                    item._id === entryId ? { ...item, status: 'done' } : item
+                )); // set the finished job as done first
+                setOpenDropdownId(null); // then close the dropdown
+            })
+            .catch(err => {
+                console.log("Error marking job as done:", err.response?.data || err);
+            })
+    }
+
     // var that displays jobs values according to activeStatus(tab) value
     const visibleJobs = activeStatus === 'all'
         ? jobs
@@ -60,6 +86,7 @@ export default function AssignedJobs({ profileId, activeStatus, setActiveStatus,
     return(
         <div>
             <h2>Assigned Jobs</h2>
+            <p className='no-jobs' id='info-p'><img src={infoIcon}/> To mark a job as done, click on a job that's in progress and mark it as done</p>
 
             <div id='filter-bar'>
                 {tabs.map(tab => (
@@ -85,9 +112,20 @@ export default function AssignedJobs({ profileId, activeStatus, setActiveStatus,
                             {item.job?.title}
                         </span>
 
-                        <span className={`status-badge ${item.status}`}>
-                            {label_status[item.status]}
-                        </span>
+                        <div className='status-wrapper'>
+                            <span 
+                                className={`status-badge ${item.status}`} 
+                                onClick={() => handleButtonClick(item._id)}
+                            >
+                                {label_status[item.status]}
+                            </span>
+
+                            {openDropdownId === item._id && item.status === "in_progress" && (
+                                <div id='status-dropdown'>
+                                    <p onClick={() => handleMarkAsDone(item.job?._id, item._id)}>Mark as Done</p>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 ))}
             </div>

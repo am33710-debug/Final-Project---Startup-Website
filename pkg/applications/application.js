@@ -94,6 +94,10 @@ const findActiveMentorApplication = async (mentorId, jobId) => {
     });
 }
 
+const findApplicationByMentorAndJob = async (mentorId, jobId) => {
+    return await Application.findOne({ mentorId, jobId });
+}
+
 
 // For Quick Overview: (mentor side)
 const getAssignedCount = async (mentorId) => { // mentorId comes from req.auth.id
@@ -260,5 +264,6 @@ const getBestMentors = async (limit = 3) => {
 module.exports = {
     createApplication, getAllApplications, getApplicationById, updateApplication, deleteApplication, findApplicationById,
     getAssignedCount, getAppliedCount, getFinishedCount, getMonthlyApplicationStats, getMentorApplications, getMonthlyFinishedStats,
-    getStartupJobs, getBestMentors, getStartupJobCounts, findActiveMentorApplication,
+    getStartupJobs, getBestMentors, getStartupJobCounts, findActiveMentorApplication, findApplicationByMentorAndJob, 
+    Application, 
 };
