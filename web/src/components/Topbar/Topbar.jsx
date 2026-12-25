@@ -6,6 +6,7 @@ import axios from 'axios';
 import './Topbar.css';
 
 import defaultAvatar from '../../assets/defaultavatar.png';
+import ThemeToggle from '../layout/ThemeToggle/ThemeToggle';
 
 export default function Topbar({ mentor, setMentor, role, startup, setStartup }) {
     const [dropdownOpen, setDropDownOpen] = useState(false);
@@ -156,6 +157,8 @@ export default function Topbar({ mentor, setMentor, role, startup, setStartup })
             </div>
 
             <div id='topbar-profile'>
+                <ThemeToggle/>
+                
                 <img
                     id='topbar-avatar'
                     src={(role === 'startup' ? startup?.logo : mentor?.avatar) || defaultAvatar }

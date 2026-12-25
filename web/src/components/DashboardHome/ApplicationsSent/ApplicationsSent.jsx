@@ -26,7 +26,7 @@ export default function ApplicationsSent({ profileId }) {
 
     return(
         <div className='applications-sent'>
-            <h2>Applications Sent</h2>
+            <h2 id='assignedJobs'>Applications Sent</h2>
             <p>Jobs you have applied to</p>
 
             {applications.length > 0 ? (

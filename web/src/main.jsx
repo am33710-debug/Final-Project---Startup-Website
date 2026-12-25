@@ -19,6 +19,9 @@ import MentorDetails from './pages/MentorDetails/MentorDetails';
 import Jobs from './pages/Jobs/Jobs';
 import AIAssistant from './pages/AIAssistant/AIAssistant';
 
+// For dark mode - keeps the dark mode after a refresh even on pages without the theme button, like Login
+document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'light');
+
 
 const root = ReactDOM.createRoot(document.getElementById('root')).render(
   <Router>

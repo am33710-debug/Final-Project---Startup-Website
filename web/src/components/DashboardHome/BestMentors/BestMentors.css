@@ -1,7 +1,7 @@
 .best-mentors h2 {
     font-size: 18px;
     font-weight: 600;
-    color: #2b2d42;
+    color: var(--text);
     margin-bottom: 16px;
 }
 
@@ -12,9 +12,12 @@
     max-height: 400px;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: #6b6b80 #fff;
+    scrollbar-color: var(--text-muted) transparent;
 }
 
+.best-mentors .mentor-card {
+    background: transparent;
+}
 /* one row per mentor */
 .mentor-card {
     display: flex;
@@ -22,7 +25,7 @@
     align-items: center;
     gap: 16px;
     padding: 14px 0;
-    border-bottom: 1px solid #f0f0f5;
+    border: 1px solid var(--border);
     cursor: pointer;
 }
 
@@ -35,14 +38,14 @@
     height: 40px;
     border-radius: 50%;
     object-fit: cover; /* keeps the avatar round, not squished */
-    background: #e6e6ef; /* shows if the image is missing */
+    background: var(--bg-hover);
 }
 
 .mentor-name {
     flex: 1; /* pushes the stats to the right */
     margin: 0;
     font-size: 14px;
-    color: #4a4a68;
+    color: var(--text);
 }
 
 .mentor-stats {
@@ -54,11 +57,11 @@
     margin: 0;
     font-size: 18px;
     font-weight: 700;
-    color: #5b5fe0;
+    color: var(--accent);
 }
 
 .mentor-label {
     margin: 0;
     font-size: 11px;
-    color: #9a9ab0;
+    color: var(--text-muted);
 }

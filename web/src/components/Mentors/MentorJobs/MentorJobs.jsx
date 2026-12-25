@@ -32,7 +32,7 @@ export default function MentorJobs({ mentor }) {
 
             <h2>Finished Jobs: <span className='const-span'>{mentorFinished?.length ?? 0}</span></h2>
 
-            <button className='offer-job-btn' onClick={() => setOfferJob(true)}>Offer Job</button>
+            <button className='offer-job-btn btn-slide' onClick={() => setOfferJob(true)}>Offer Job</button>
 
             {offerJob && (
                 <OfferJobModal

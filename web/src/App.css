@@ -1,10 +1,46 @@
+:root { /* backgrounds mostly for light mode (when enabled) */
+    --bg-frame: #ffffff;   /* sidebar, navbar, topbar */
+    --bg-main: #f5f5f7;    /* page background */
+    --bg-card: #ffffff;    /* cards */
+    --text: #18181b; /* black text */
+    --text-muted: #6b7280; /* smaller text */
+    --border: #e5e7eb; /* border */
+    --bg-hover: #e5e7eb; /* hover effect */
+    --bg-footer: #242323; /* footer */
+    --bg-accent-hover: #f2f0ff; /* hover on accent */
+    --accent: #5b5bd6; /* accent */
+    --accent-legend: #7770E8; 
+    --overlay: transparent; /* for images */
+    --modal-overlay: rgba(255, 255, 255, 0.6); /* modal */
+}
+
+[data-theme="dark"] { /* backgrounds mostly for dark mode (when enabled) */
+    --bg-frame: #0f0f12;
+    --bg-main: #18181b;
+    --bg-card: #232329;
+    --text: #e4e4e7;
+    --text-muted: #9ca3af;
+    --border: #2f2f36;
+    --bg-hover: #2f2f36;
+    --bg-footer: #242323;
+    --bg-accent-hover: #2d2a44;
+    --accent: #a5a0ff;
+    --accent-legend: #7770E8;
+    color-scheme: dark;    /* darkens scrollbars and native inputs */
+    --overlay: rgba(15, 15, 18, 0.85); /* transparent background */
+    --modal-overlay: rgba(15, 15, 18, 0.85);
+}
+
 html, body {
     margin: 0;
     padding: 0;
 }
 
+body {
+    background: var(--bg-main);
+    color: var(--text);
+}
+
 * {
     box-sizing: border-box;
 }
-
-/* :root { color-scheme: light dark; } */ /* Tells the browser the website supports dark mode too -> causes components to randomly change color*/

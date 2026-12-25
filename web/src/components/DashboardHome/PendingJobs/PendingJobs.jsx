@@ -44,7 +44,7 @@ export default function PendingJobs({ profileId }) {
 
     return(
         <div className='pending-jobs'>
-            <h2>Pending Jobs</h2>
+            <h2 id='assignedJobs'>Pending Jobs</h2>
             <p>Jobs offered to you by a startup</p>
 
             {offers.length > 0 ? offers.map(offer => (

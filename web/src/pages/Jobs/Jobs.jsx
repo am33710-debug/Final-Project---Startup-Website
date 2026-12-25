@@ -35,7 +35,7 @@ export default function Jobs() {
     return(
         <div>
             <div id='top-span'>
-                <h2>Your Startup Jobs</h2>
+                <h2 id='assignedJobs'>Your Startup Jobs</h2>
 
                 <button onClick={() => setCreateJob(true)}>+ Create New Job</button>
             </div>

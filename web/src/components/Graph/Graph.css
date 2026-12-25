@@ -1,14 +1,14 @@
 #graph-card {
     min-width: 0;
     padding: 24px;
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     border-radius: 20px;
 }
 
 #graph-card h2 {
     margin: 0 0 16px;
     font-size: 16px;
-    color: #4a4a68;
+    color: var(--accent);
 }
 
 .no-jobs {

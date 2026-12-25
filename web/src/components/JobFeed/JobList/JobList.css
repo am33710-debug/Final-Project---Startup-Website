@@ -26,4 +26,4 @@
 .job-list.list .feed-card-header { grid-area: header; }
 .job-list.list .feed-card-title  { grid-area: title; margin: 0; }
 .job-list.list .feed-card-desc   { grid-area: desc;  margin: 0; }
-.job-list.list .apply-btn        { grid-area: btn; }
+.job-list.list .apply-btn        { grid-area: btn; margin-bottom: 18px; }

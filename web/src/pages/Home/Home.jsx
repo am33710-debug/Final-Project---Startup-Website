@@ -16,9 +16,6 @@ import mentors from '../../assets/mentors.png';
 
 import './Home.css';
 
-// Notes about fixes needed:
-// 1 - Footer needs to occupy the entire width of the page
-
 export default function Home() {
     const navigate = useNavigate();
     return (

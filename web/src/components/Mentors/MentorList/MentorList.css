@@ -7,12 +7,12 @@
     max-height: 700px;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: #6b6b80 #fff;
+    scrollbar-color: var(--text-muted) transparent;
     cursor: default;
 }
 
 .no-mentors {
     padding: 24px;
     text-align: center;
-    color: #6b7280;
+    color: var(--text-muted);
 }

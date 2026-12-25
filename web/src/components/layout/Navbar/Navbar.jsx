@@ -2,10 +2,9 @@ import React,{useState} from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 
 import logo from '../../../assets/mentor-logo.png';
+import ThemeToggle from '../ThemeToggle/ThemeToggle';
 
 import './Navbar.css';
-
-import Login from '../../../pages/Login/Login';
 
 export default function Navbar() {
     const [menu, setMenu] = useState(false);
@@ -33,6 +32,7 @@ export default function Navbar() {
             </ul>
 
             <div id='buttons'>
+                <ThemeToggle/>
                 <Link to='/login' id='login'>Login</Link>
                 <button type='button' id='get-started' className='btn-slide' onClick={() => navigate('/register')}>→ Get Started</button>
             </div>

@@ -26,7 +26,7 @@ body {
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    color: #fff;
+    color: #ffffff;
 }
 
 #left-text {
@@ -99,14 +99,14 @@ body {
 }
 
 #right-side h2 {
-    color: #2D2D3A;
+    color: var(--text);
     font-size: 21px;
     font-weight: 700;
     margin: 0 25px 6px;
 }
 
 .right-subtitle {
-    color: #9A9AA8;
+    color: var(--text-muted);
     font-size: 13px;
     margin: 15px 25px 28px;
 }
@@ -117,7 +117,7 @@ form {
 }
 
 fieldset {
-    border: 1.5px solid #E0DFF7;
+    border: 1.5px solid var(--border);
     border-radius: 8px;
     padding: 0 14px 10px;
     margin: 0 0 18px;
@@ -126,7 +126,7 @@ fieldset {
 
 legend {
     font-size: 12px;
-    color: #4f46e5;
+    color: var(--accent-legend);
     font-weight: 600;
     padding: 0 4px;
 }
@@ -146,7 +146,7 @@ fieldset input {
 .forgot-password {
     text-align: left;
     font-size: 12px;
-    color: #4f46e5;
+    color: var(--accent-legend);;
     cursor: pointer;
     margin: -8px 0 20px;
 }
@@ -159,31 +159,23 @@ fieldset input {
 
 .login-button {
     width: 100%;
-    /* background: #4f46e5;
-    color: #fff;
-    border: none; */
     border-radius: 8px;
     padding: 13px 0;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    /* transition: background-color 0.2s ease; */
 }
-
-/* .login-button:hover {
-    background: #4338ca;
-} */
 
 .register-text {
     margin-top: 20px;
     font-size: 13px;
-    color: #6D6D7B;
+    color: var(--text-muted);
     text-align: center;
     width: 100%;
 }
 
 .register-link {
-    color: #4f46e5;
+    color: var(--accent-legend);
     font-weight: 600;
     cursor: pointer;
 }

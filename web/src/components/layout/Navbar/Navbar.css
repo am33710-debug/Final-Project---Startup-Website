@@ -2,11 +2,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 48px;
+  padding: 21px 68px 16px;
+  margin-bottom: 10px;
+  background: var(--bg-frame);
+  /* padding: 16px 48px;
   margin-bottom: 10px;
   margin-left: 20px;
   margin-right: 20px;
-  margin-top: 5px;
+  margin-top: 5px; */
 }
 
 #title-bar img {
@@ -20,7 +23,7 @@
 }
 #nav-bar a {
   text-decoration: none;
-  color: #333;
+  color: var(--text);
   font-weight: 500;
 }
 #nav-bar a.active {
@@ -37,9 +40,9 @@
 }
 
 #login {
-  background: linear-gradient(#e5e7eb, #e5e7eb) no-repeat right center / 0% 100%;
+  background: linear-gradient(var(--bg-hover), var(--bg-hover)) no-repeat right center / 0% 100%;
   text-decoration: none;
-  color: #333;
+  color: var(--text); 
   margin-top: 5px;
   margin-right: 5px;
 
@@ -66,6 +69,7 @@
 
 #buttons {
   display: flex;
+  gap: 10px;
 }
 
 
@@ -78,14 +82,26 @@
   color: #4f46e5;
 }
 
+
+#nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 @media (max-width: 480px) {
   #title-bar {
     flex-wrap: wrap;
     padding: 16px 20px;
   }
 
+  #nav-actions { 
+    margin-left: auto; 
+    order: 1; 
+  }
+
   #menu {
     display: block;
+    order: 2;
   }
 
   #nav-bar {
@@ -94,6 +110,7 @@
     width: 100%;
     gap: 16px;
     margin-top: 16px;
+    order: 3;
     /* These 2 are to center them under the button when they're shown */
     text-align: right;
     padding-right: 15px;

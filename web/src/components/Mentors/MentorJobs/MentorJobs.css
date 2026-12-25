@@ -1,23 +1,23 @@
 #mentor-jobs {
     display: flex;
     flex-direction: column;
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 16px;
     gap: 5px;
 }
 
 #mentor-jobs h2 {
-    color: #4a4a68;
+    color: var(--text);
     margin-left: 15px;
 }
 
 .const-span {
-    color: #6c5ce7;
+    color: var(--accent);
 }
 
 .offer-job-btn {
-    background: #6c5ce7;
-    color: #fff;
+    background: var(--accent);
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     padding: 10px 20px;
@@ -29,7 +29,7 @@
 }
 
 .offer-job-btn:hover {
-    background: #5a4bd1;
+    background: var(--bg-accent-hover);
 }
 
 .offer-job-btn:active {

@@ -1,5 +1,5 @@
 #lets-talk {
-  background-image: url('../../assets/laptop-background.png');
+  background-image: linear-gradient(var(--overlay), var(--overlay)), url('../../assets/laptop-background.png');
   background-size: cover;
   background-position: center;
   padding: 64px;
@@ -14,7 +14,7 @@
 }
 
 #lets-talk p {
-  color: #444;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.6;
   max-width: 700px;
@@ -50,9 +50,6 @@
 }
 
 #send-message {
-  /* background: #4f46e5;
-  color: #fff;
-  border: none; */
   padding: 12px 24px;
   border-radius: 6px;
   font-weight: 500;
@@ -61,6 +58,12 @@
   cursor: pointer;
   display: block;
   margin-left: auto;
+}
+
+#lets-talk input,
+#your-message {
+  background: var(--bg-card);
+  color: var(--text);
 }
 
 

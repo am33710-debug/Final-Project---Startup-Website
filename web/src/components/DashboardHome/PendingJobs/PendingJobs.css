@@ -6,13 +6,13 @@
 
 .pending-jobs p {
     font-size: 11px;
-    color: #6b6b80;
+    color: var(--text-muted);
     margin-bottom: 12px;
 }
 
 #offered-jobs-message {
     padding: 20px;
-    color: #6b6b80;
+    color: var(--text-muted);
 }
 
 .offer-card {
@@ -21,14 +21,14 @@
     align-items: center;
     padding: 20px 14px;
     margin-bottom: 6px;
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
 .offer-title {
     font-size: 12px;
-    color: #4a4a60;
+    color: var(--text);
 }
 
 .offer-buttons {
@@ -56,7 +56,7 @@
 }
 
 .reject-btn {
-    background: #fff;
+    background: var(--bg-card);
     border: 1px solid #d6335f;
     color: #d6335f;
 }
@@ -64,3 +64,4 @@
 .reject-btn:hover {
     background: #fde6ec;
 }
+[data-theme="dark"] .reject-btn:hover { background: #3a1f28; } /* for dark mode */

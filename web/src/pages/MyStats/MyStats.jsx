@@ -14,7 +14,7 @@ export default function MyStats() {
 
     return (
         <div id='my-stats'>
-            <h2>My Stats</h2>
+            <h2 id='assignedJobs'>My Stats</h2>
 
             <div id='my-stats-middle'>
                 <InfoCard mentor={mentor}/>

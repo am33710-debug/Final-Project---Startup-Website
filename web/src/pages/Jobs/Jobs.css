@@ -5,15 +5,9 @@
     margin-bottom: 32px;
 }
 
-#top-span h2 {
-    font-size: 18px;
-    font-weight: 500;
-    color: #3b4259;
-}
-
 #top-span button {
-    background: #6366f1;
-    color: #fff;
+    background: var(--accent);
+    color: #ffffff;
     border: none;
     border-radius: 8px;
     padding: 10px 16px;
@@ -22,12 +16,12 @@
 }
 
 #top-span button:hover {
-    background: #4f52d9;
+    background: var(--accent-legend);
 }
 
 .job-list.startup-view {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 16px;
 }
 
@@ -35,7 +29,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 12px;
     padding: 16px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -57,21 +51,21 @@
 .job-list.startup-view .feed-card-company {
     font-size: 13px;
     line-height: 1.2;
-    color: #4b5268;
+    color: var(--text-muted);
 }
 
 .job-list.startup-view .feed-card-title {
     margin: 0;
     font-size: 13px;
     font-weight: 600;
-    color: #3b4259;
+    color: var(--text);
 }
 
 .job-list.startup-view .feed-card-desc {
     margin: 0;
     font-size: 11px;
     line-height: 1.5;
-    color: #6b7280;
+    color: var(--text-muted);
     overflow: hidden;
 }
 
@@ -83,8 +77,8 @@
 }
 
 .job-list.startup-view .view-btn {
-    background: #6366f1;
-    color: #fff;
+    background: var(--accent);
+    color: #ffffff;
     border: none;
     border-radius: 6px;
     padding: 6px 14px;

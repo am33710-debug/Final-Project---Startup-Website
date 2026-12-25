@@ -12,7 +12,6 @@
 
 #right-side legend {
     font-size: 12px;
-    color: #4f46e5;
     font-weight: 600;
     padding: 0 4px;
 }
@@ -80,4 +79,10 @@
 }
 #policy {
     color: #4f46e5;
+}
+
+
+/* For the avatar-circle */
+[data-theme="dark"] .avatar-placeholder-img, .avatar-badge-img {
+    filter: invert(0.86) hue-rotate(180deg);
 }

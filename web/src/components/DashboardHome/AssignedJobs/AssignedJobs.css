@@ -1,3 +1,7 @@
+#assignedJobs {
+    color: var(--text);
+}
+
 #assigned-jobs {
     width: 100%;
 }
@@ -10,7 +14,7 @@
 
 #assigned-jobs-message {
     padding: 20px;
-    color: #6b6b80;
+    color: var(--text);
 }
 
 #info-p {
@@ -23,13 +27,17 @@
     width: 15px;
     height: 15px;
 }
+[data-theme="dark"] #info-p img {
+    filter: brightness(0) invert(1);
+    opacity: 0.85;
+}
 
 /* Tabs */
 #filter-bar {
     display: flex;
     gap: 18px;
     margin-bottom: 12px;
-    border-bottom: 1px solid #e6e6ef;
+    border-bottom: 1px solid var(--border);
 }
 
 .filter-tab {
@@ -37,20 +45,20 @@
     border: none;
     padding: 6px 0;
     font-size: 12px;
-    color: #6b6b80;
+    color: var(--text);
     cursor: pointer;
     border-bottom: 2px solid transparent;
     margin-bottom: -1px; /* sits on top of the bar's border */
 }
 
 .filter-tab:hover {
-    color: #5b5bd6;
+    color: var(--accent);
 }
 
 .filter-tab.active {
-    color: #1f1f33;
+    color: var(--accent);
     font-weight: 600;
-    border-bottom-color: #5b5bd6;
+    border-bottom-color: var(--accent);
 }
 
 /* Rows */
@@ -61,7 +69,7 @@
     max-height: 509px;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: #6b6b80 #fff;
+    scrollbar-color: var(--text-muted) transparent;
 }
 
 .job-card {
@@ -69,7 +77,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 15px 14px;
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 4px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     flex-shrink: 0;
@@ -77,13 +85,13 @@
 
 .job-title {
     font-size: 12px;
-    color: #4a4a60;
+    color: var(--text-muted);
 }
 
 .no-jobs {
     padding: 16px;
     font-size: 13px;
-    color: #6b6b80;
+    color: var(--text-muted);
 }
 
 /* Status pills */
@@ -115,6 +123,10 @@
     background: #e6e6fb;
     color: #5b5bd6;
 }
+/* for dark mode */
+[data-theme="dark"] .status-badge.done        { background: #1e3324; color: #7fd391; }
+[data-theme="dark"] .status-badge.rejected    { background: #3a1f28; color: #ff85a5; }
+[data-theme="dark"] .status-badge.in_progress { background: #2d2a44; color: #a5a0ff; }
 
 #status-dropdown {
     position: absolute;
@@ -123,8 +135,9 @@
     right: 0;
     margin-top: 4px;
     white-space: nowrap;
-    background: #fff;
+    background: var(--bg-card);
     color: #4c9a5a;
+    border: 1px solid var(--border);
     border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }

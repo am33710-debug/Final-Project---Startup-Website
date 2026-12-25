@@ -85,7 +85,7 @@ export default function AssignedJobs({ profileId, activeStatus, setActiveStatus,
 
     return(
         <div>
-            <h2>Assigned Jobs</h2>
+            <h2 id='assignedJobs'>Assigned Jobs</h2>
             <p className='no-jobs' id='info-p'><img src={infoIcon}/> To mark a job as done, click on a job that's in progress and mark it as done</p>
 
             <div id='filter-bar'>
@@ -112,15 +112,16 @@ export default function AssignedJobs({ profileId, activeStatus, setActiveStatus,
                             {item.job?.title}
                         </span>
 
+                        {/* The extra role checks in the following code are to prevent startups from viewing the dropdown */}
                         <div className='status-wrapper'>
                             <span 
                                 className={`status-badge ${item.status}`} 
-                                onClick={() => handleButtonClick(item._id)}
+                                onClick={role === 'mentor' ? () => handleButtonClick(item._id) : undefined}
                             >
                                 {label_status[item.status]}
                             </span>
 
-                            {openDropdownId === item._id && item.status === "in_progress" && (
+                            {role === 'mentor' && openDropdownId === item._id && item.status === "in_progress" && (
                                 <div id='status-dropdown'>
                                     <p onClick={() => handleMarkAsDone(item.job?._id, item._id)}>Mark as Done</p>
                                 </div>

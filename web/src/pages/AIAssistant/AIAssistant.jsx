@@ -64,7 +64,7 @@ export default function AIAssistant() {
     return(
         <div id='ai-assistant'>
             <div className='headbar'>
-                <h3>AI Assistant</h3>
+                <h3 id='assignedJobs'>AI Assistant</h3>
             </div>
 
             <ChatBox 

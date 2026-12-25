@@ -46,7 +46,7 @@ export default function Footer() {
                 </div>
             </div>
             <hr/>
-            <h3>@ 2024 Mentor Token. All Rights Reserved</h3>
+            <h3>© 2026 Mentor Token. All Rights Reserved</h3>
         </footer>
     )
 }

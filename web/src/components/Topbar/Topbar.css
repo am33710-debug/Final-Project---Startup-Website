@@ -18,7 +18,8 @@
     padding: 12px 20px;
     border: none;
     border-radius: 999px;
-    background-color: #ffffff;
+    background-color: var(--bg-card);
+    color: var(--text);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     outline: none;
 }
@@ -30,7 +31,7 @@
     right: 0;
     z-index: 10;
     padding: 6px 0;
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     border-radius: 14px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
@@ -44,7 +45,7 @@
 }
 
 .search-result:hover {
-    background-color: #f2f0ff;
+    background-color: var(--bg-accent-hover);
 }
 
 .search-result img {
@@ -66,12 +67,12 @@
 .search-result-title {
     font-size: 14px;
     font-weight: 600;
-    color: #2d2f45;
+    color: var(--text);
 }
 
 .search-result-sub {
     font-size: 12px;
-    color: #9a9db3;
+    color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis; /* long descriptions end with "..." */
@@ -79,6 +80,11 @@
 
 #topbar-profile {
     position: relative; /* so the dropdown can be adjusted according to this's position */
+    /* These are for the ThemeToggle button: */
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-shrink: 0;
 }
 
 #topbar-avatar {
@@ -97,7 +103,7 @@
     z-index: 10;
     min-width: 160px;
     padding: 8px 0;
-    background-color: #ffffff;
+    background-color: var(--bg-card);
     border-radius: 10px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
@@ -110,6 +116,6 @@
 }
 
 #avatar-dropdown p:hover {
-    background-color: #f2f0ff;
+    background-color: var(--bg-accent-hover);
     color: #6c5ce7;
 }

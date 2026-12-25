@@ -102,7 +102,7 @@ export default function JobFeed() {
 
     return (
         <div className='job-feed'>
-            <h2>Jobs for you</h2>
+            <h2 id='assignedJobs'>Jobs for you</h2>
 
             <div id='options'>
                 <div className='left-side-options'>
